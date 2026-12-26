@@ -89,10 +89,10 @@
           <div class="sg-transport"><div class="sg-transport-left" id="sg-transport-left"></div><div class="sg-transport-right" id="sg-transport-right"><button id="sg-skip-back" type="button" aria-label="Back five seconds">−5s</button><button id="sg-skip-forward" type="button" aria-label="Forward five seconds">+5s</button><button id="sg-fullscreen" type="button" aria-label="Full screen preview">⛶</button><button id="sg-orientation" type="button" aria-label="Toggle video orientation">▯</button></div></div>
           <div class="sg-preview-progress" id="sg-progress-slot"></div></div>
           <div class="sg-workspace-tabs" id="sg-workspace-tabs" role="tablist" aria-label="Video editing panels">
-            <button class="active" data-panel="scenes" role="tab" aria-selected="true"><span>▤</span>Scenes</button><button data-panel="audio" role="tab" aria-selected="false"><span>♫</span>Audio</button><button data-panel="script" role="tab" aria-selected="false"><span>✎</span>Script</button><button data-panel="characters" role="tab" aria-selected="false"><span>◉</span>Cast</button><button data-panel="text" role="tab" aria-selected="false"><span>T</span>Text</button><button data-panel="code" role="tab" aria-selected="false"><span>⌘</span>Code</button><button data-panel="effects" role="tab" aria-selected="false"><span>✧</span>Effects</button><button data-panel="settings" role="tab" aria-selected="false"><span>⚙</span>Settings</button>
+            <button class="active" data-panel="scenes" role="tab" aria-selected="true"><span>▤</span>Scenes</button><button data-panel="audio" role="tab" aria-selected="false"><span>♫</span>Audio</button><button data-panel="script" role="tab" aria-selected="false"><span>✎</span>Script</button><button data-panel="characters" role="tab" aria-selected="false"><span>◉</span>Cast</button><button data-panel="text" role="tab" aria-selected="false"><span>T</span>Text</button><button data-panel="code" role="tab" aria-selected="false"><span>⌘</span>Code</button><button data-panel="effects" role="tab" aria-selected="false"><span>✧</span>Effects</button><button data-panel="settings" role="tab" aria-selected="false"><span>⚙</span>Settings</button><button data-panel="objects" role="tab" aria-selected="false"><span>◈</span>Objects</button>
           </div></div>
         <div class="sg-workspace-body"><div class="sg-panel-caption"><div><span class="sg-kicker" id="sg-panel-kicker">BUILD YOUR STORY</span><h2 id="sg-panel-title">Scenes</h2></div><span id="sg-panel-hint">Paste your AI-generated scenes below.</span></div>
-          <div class="sg-tab-panel active" id="sg-panel-scenes"></div><div class="sg-tab-panel" id="sg-panel-audio"></div><div class="sg-tab-panel" id="sg-panel-script"></div><div class="sg-tab-panel" id="sg-panel-characters"></div><div class="sg-tab-panel" id="sg-panel-text"></div><div class="sg-tab-panel" id="sg-panel-code"></div><div class="sg-tab-panel" id="sg-panel-effects"></div><div class="sg-tab-panel" id="sg-panel-settings"></div>
+          <div class="sg-tab-panel active" id="sg-panel-scenes"></div><div class="sg-tab-panel" id="sg-panel-audio"></div><div class="sg-tab-panel" id="sg-panel-script"></div><div class="sg-tab-panel" id="sg-panel-characters"></div><div class="sg-tab-panel" id="sg-panel-text"></div><div class="sg-tab-panel" id="sg-panel-code"></div><div class="sg-tab-panel" id="sg-panel-effects"></div><div class="sg-tab-panel" id="sg-panel-settings"></div><div class="sg-tab-panel" id="sg-panel-objects"></div>
         </div>
       </section>
     `);
@@ -164,6 +164,7 @@
     }
     renderSelectedTool(selectedTool);
     selectPanel('scenes');
+    if (window.StickGenObjectEngine) window.StickGenObjectEngine.mount($('sg-panel-objects'));
     showPage('landing');
 
     const splash = $('splash');
@@ -328,13 +329,14 @@
       text:['TEXT & MOTION','Text video','Create animated text or short-form reels.'],
       code:['CODE WORKSPACE','Code to video','Preview a self-contained HTML animation.'],
       effects:['MOTION LIBRARY','Effects','Explore the interaction demos.'],
-      settings:['PROJECT CONTROLS','Settings','Choose format and tune the scene renderer.']
+      settings:['PROJECT CONTROLS','Settings','Choose format and tune the scene renderer.'],
+      objects:['OBJECT WORKSHOP','Objects','Add, edit, position, layer and animate reusable scene objects.']
     };
     const info = titles[panel] || titles.scenes;
     $('sg-panel-kicker').textContent = info[0];
     $('sg-panel-title').textContent = info[1];
     $('sg-panel-hint').textContent = info[2];
-    const legacy = { scenes:['play'], audio:['play'], script:['play'], characters:['cast'], text:['kinetic','text'], code:['code'], effects:['effects'], settings:['help'] };
+    const legacy = { scenes:['play'], audio:['play'], script:['play'], characters:['cast'], text:['kinetic','text'], code:['code'], effects:['effects'], settings:['help'], objects:[] };
     ['play','cast','kinetic','text','code','effects','help'].forEach(id => {
       const section = $(id);
       if (section) section.classList.toggle('on', (legacy[panel] || []).includes(id));
