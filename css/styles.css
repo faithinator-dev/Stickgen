@@ -417,3 +417,5 @@ main.sg-legacy-source{display:none!important}
 .text-template-bar{display:grid;grid-template-columns:1.3fr 1fr;gap:12px;margin:14px 0}.text-template-bar label{min-width:0}
 #kinetic #kcv{display:block;width:min(100%,420px);height:auto;max-height:72vh;aspect-ratio:9/16;margin:14px auto;border:1px solid var(--line);border-radius:14px;background:#111;box-shadow:0 14px 36px #0005}
 @media(max-width:600px){.text-template-bar{grid-template-columns:1fr}.sg-workspace-tabs{overflow-x:auto;flex-wrap:nowrap}.sg-workspace-tabs button{flex:0 0 auto}}
+
+.sg-studio-textvideo #sg-preview-dock,.sg-studio-code #sg-preview-dock{display:none!important}
