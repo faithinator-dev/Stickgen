@@ -36,7 +36,7 @@
     if (shellReady || !$('home') || !$('create') || !$('play')) return;
     shellReady = true;
     const main = document.querySelector('main');
-    const shell = node('div', { id:'sg-app' }, \`
+    const shell = node('div', { id:'sg-app' }, `
       <header class="sg-topbar">
         <button class="sg-brand" id="sg-brand" type="button" aria-label="Go to StickGen home">
           <img src="assets/stickgen-mark.svg" alt=""><span>StickGen<span class="sg-brand-dot">.</span></span>
@@ -91,7 +91,7 @@
           <div class="sg-tab-panel active" id="sg-panel-scenes"></div><div class="sg-tab-panel" id="sg-panel-audio"></div><div class="sg-tab-panel" id="sg-panel-script"></div><div class="sg-tab-panel" id="sg-panel-characters"></div><div class="sg-tab-panel" id="sg-panel-text"></div><div class="sg-tab-panel" id="sg-panel-code"></div><div class="sg-tab-panel" id="sg-panel-effects"></div><div class="sg-tab-panel" id="sg-panel-settings"></div>
         </div>
       </section>
-    \`);
+    `);
 
     document.body.insertBefore(shell, main);
     const featureGrid = $('sg-feature-grid');
