@@ -997,4 +997,73 @@ function use(list){if(recorder)return;pause();scenes=list;seek(0);info();store()
 function load(text){try{use(parse(text))}catch(e){$('msg').textContent='Could not read the scenes. Ask Gemini to “show text”, then paste the full code from const scenes = [ to ];'}}
 $('load').onclick=()=>load($('paste').value);
 $('file').onchange=async e=>{const f=e.target.files[0];if(f)load(await f.text());e.target.value=''};
+
+/* StickGen launcher and navigation — restored bootstrap */
 $('demo').onclick=()=>use(parse(JSON.stringify([
+ ['Welcome to StickGen!','human_man','waving','happy','home','none','zoom_in'],
+ ['Create a character, choose an action and build your scene.','stickman','pointing','happy','school','book','pan_right'],
+ ['Add more scenes, voice and music, then record your video.','human_woman','talking','happy','office','laptop','zoom_in']
+])));
+function openPlayer(name,is3d){
+  document.querySelector('[data-tab=play]').click();
+  $('mode').textContent=is3d?'3D Stickman Workshop':name;
+  $('three').checked=!!is3d;
+  $('three').parentElement.hidden=true;
+  $('place').parentElement.hidden=!is3d;
+  const note=document.querySelector('.workshop-note');
+  if(note)note.textContent=is3d?'Build a 3D scene, direct stickman characters, set the environment and record your animation.':'Build scenes, direct characters and bring your story to life.';
+}
+function openText(name,sample){
+  document.querySelectorAll('main>section').forEach(e=>e.classList.toggle('on',e.id==='text'));
+  $('th').textContent=name;$('tt').value=sample||'';
+}
+function showTab(id){
+  document.querySelectorAll('main>section').forEach(e=>e.classList.toggle('on',e.id===id));
+  document.querySelectorAll('nav [data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===id));
+  document.body.classList.toggle('workspace-open',id!=='home');
+  scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('nav [data-tab]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+const categories=[
+ ['🔠','Text to Video','kin'],['✏️','2D Animation','2d'],['🧊','3D Stickman Video','3d'],
+ ['💬','Quote Reel','text','Start small.\\nStay steady.\\nYou will get there.'],
+ ['🎂','Birthday Video','text','Happy birthday!\\nWishing you joy\\nAnd long life'],
+ ['📣','Business Advert','text','New in town!\\nQuality you can trust\\nOrder today'],
+ ['🎄','Holiday Greeting','text','Season’s greetings!\\nPeace and joy to you'],
+ ['📚','School Lesson','idea','How rain is formed'],
+ ['😂','Comedy Skit','idea','A boy hides his report card'],
+ ['📖','Story Time','idea','The tortoise who wanted to fly'],
+ ['❤️','Health Tips','idea','Why you should wash your hands'],
+ ['💰','Money Lesson','idea','How to save from small income'],
+ ['🎙️','Podcast & Cast','cast'],['💻','Code to Video','code'],['❓','How to Use StickGen','help']
+];
+categories.forEach(([symbol,name,type,data])=>{
+ const b=document.createElement('button');b.type='button';b.innerHTML='<b>'+symbol+'</b><span>'+name+'</span>';b.setAttribute('aria-label',name);
+ b.addEventListener('click',()=>{
+  if(recorder)return;
+  if(type==='2d'||type==='3d'){if(!scenes.length||scenes[0].textOnly)$('demo').click();openPlayer(name,type==='3d')}
+  else if(type==='text')openText(name,data);
+  else if(type==='kin')showTab('kinetic');
+  else if(type==='idea'){$('idea').value=data;$('out').value='';showTab('create')}
+  else showTab(type);
+ });
+ $('grid').appendChild(b);
+});
+$('play').addEventListener('focus',()=>{});
+$('heart').onclick=()=>$('heart').classList.toggle('on');
+$('more').onclick=e=>{e.stopPropagation();$('menu').classList.toggle('open')};
+document.addEventListener('click',e=>{if(!$('menu').contains(e.target)&&e.target!==$('more'))$('menu').classList.remove('open')});
+$('ink').onchange=()=>document.body.classList.toggle('ink',$('ink').checked);
+$('spark').onclick=()=>{$('idea').value=['A goat that wants to be a tailor','Why NEPA takes light during football','A boy learns to save money','Lagos traffic on Monday morning'][Math.random()*4|0];$('out').value=''};
+$('gen').onclick=()=>{if(typeof makePrompt==='function')makePrompt()};
+$('dl').onclick=()=>{const t=$('out').value;if(t)save(new Blob([t],{type:'text/plain'}),'stickgen-prompt.txt')};
+$('copy').onclick=()=>navigator.clipboard?.writeText($('out').value);
+$('tgo').onclick=()=>{
+ const lines=$('tt').value.split('\\n').map(x=>x.trim()).filter(Boolean);
+ if(!lines.length){alert('Type your text first.');return}
+ $('shape').value=$('ts').value;
+ use(lines.map(caption=>({caption,action:'idle',expression:'happy',background:'black',prop:'none',duration:3,textOnly:true,style:+$('tc').value})));
+ openPlayer('Text Video',false);play();
+};
+$('find').oninput=()=>[...$('list').children].forEach(li=>li.hidden=!li.textContent.toLowerCase().includes($('find').value.toLowerCase()));
+$('ink').dispatchEvent(new Event('change'));
