@@ -62,7 +62,7 @@
             <div class="sg-float-card sg-float-audio"><span>♫</span><div><b>Audio added</b><small>Voiceover synced</small></div></div>
           </div>
         </div>
-        <div class="sg-section-head" id="sg-tools"><div><span class="sg-kicker">THE CREATIVE TOOLKIT</span><h2>One studio. Different ways to create.</h2><p>Pick what you want to make. Every tool starts with a prompt designed for that specific task.</p></div><span class="sg-count">10 CREATIVE TOOLS</span></div>
+        <div class="sg-section-head" id="sg-tools"><div><span class="sg-kicker">THE CREATIVE TOOLKIT</span><h2>One studio. Different ways to create.</h2><p>Pick what you want to make. Every tool starts with a prompt designed for that specific task.</p></div><span class="sg-count">8 CREATIVE STUDIOS</span></div>
         <div class="sg-feature-grid" id="sg-feature-grid"></div>
         <div class="sg-how"><div class="sg-how-title"><span class="sg-kicker">A SIMPLE WORKFLOW</span><h2>From first idea to final frame.</h2><p>No complicated setup. Your prompt and editing tools stay connected in one place.</p></div><div class="sg-steps">
           <article><b>01</b><span>✦</span><h3>Choose your format</h3><p>Pick animation, text video, code, podcast or another creative tool.</p></article>
@@ -332,7 +332,8 @@
       code:['CODE WORKSPACE','Code to video','Preview a self-contained HTML animation.'],
       effects:['MOTION LIBRARY','Effects','Explore the interaction demos.'],
       settings:['PROJECT CONTROLS','Settings','Choose format and tune the scene renderer.'],
-      objects:['OBJECT WORKSHOP','Objects','Add, edit, position, layer and animate reusable scene objects.']
+      objects:['OBJECT WORKSHOP','Objects','Add, edit, position, layer and animate reusable scene objects.'],
+      export:['FINAL OUTPUT','Export','Record and save the output from this studio.']
     };
     const info = titles[panel] || titles.scenes;
     $('sg-panel-kicker').textContent = info[0];
