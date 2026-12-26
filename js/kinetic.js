@@ -6,9 +6,7 @@ let blocks=[],T=0,len=0,playing=false,last=0,audio=null,node=null,rec=null,poppe
 const font=s=>`700 ${s}px Oswald, "Arial Narrow", sans-serif-condensed, sans-serif`;
 function build(){
   const [bg,ink,hot]=TH[$('kth').value];
-  let src=$('ktext').value,lines;
-  if(/scenes\s*=|"caption"/.test(src)){try{lines=parse(src).map(s=>s.caption)}catch(e){$('kmsg').textContent='Could not read that scene code.';return false}}
-  else lines=src.split('\n');
+  let src=$('ktext').value,lines=src.split('\n');
   lines=lines.map(x=>x.trim()).filter(Boolean);
   if(!lines.length){$('kmsg').textContent='Type or paste your words first.';return false}
   let at=0;
