@@ -1,93 +1,58 @@
-StickGen — Creative Animation Studio
-Next
-StickGen Studio
-StickGen
-♥⋮
-Captions
-Loop video
-Black theme
-Download captions (SRT)
-Save thumbnail (PNG)
-Hold to clear project
-OverviewCreatePlayerCodeCastHelp
-← All workspacesWorkspaceSTICKGEN STUDIO
-YOUR CREATIVE SPACE
-What are we creating today?
-Pick a workspace. Start simple, then bring your ideas to life with powerful animation tools.
-Text video
-One line per screen
-ColourSunsetOceanForestNight
-Shape9:1616:9Make text video
-Video idea (required)
-Surprise me with an idea
-Video title
-Audience
-CharacterStickmanHuman ManHuman WomanBoyRobotGoat
-MoodFunnyEmotionalSeriousEducational
-Animation styleFast-pacedSlow and Calm
-Format16:9 YouTube9:16 TikTok/Reels
-Duration30 seconds60 seconds
-Generate PromptDownload Prompt TXTCopy Prompt
-Your prompt
-Video player
-Import Gemini File (.txt, .js, .json)
-Paste Gemini Code Here
-Load ScenesLoad DEMO video
-Load the demo or your Gemini scenes.
-Video shape16:99:16
-Realism systems (3D)
-Split compare: OFF | ONBefore / after slider
-3D mode
-Sounds and music
-Try a prop (all scenes)Each scene’s own prop
-Try an actionEach scene’s own action
-Try a place (all scenes)Each scene’s own place
-PlayPauseRestart
-Previous SceneNext Scene
-Upload voiceover (MP3/WAV)
-Record & Download Video
-Convert to MP4
-Tap a scene to edit it.
-CaptionActionPlacePropSeconds
-SaveDuplicateMove upDelete
-Upload HTML file
-Or paste HTML code
-Video length (seconds)
-PlayRecord (laptop)Full screen (phone)
-Phone: start your screen recorder first, then tap Full screen.
-Convert to MP4
-Cast Studio
-🎙️ Podcast sceneAdd characterSelect all
-3DAuto camera cuts
-Shape16:99:16
-Crowd: 0 people
-PlayPauseRecord video
-Convert to MP4
-Tap a character, or drag to move.
-NameName colourSkinHairClothesHeightSize
-FlipBring forwardSend backDuplicateHide / showLockDelete
-Timeline
-ActionVideo lengthFrom (s)To (s)
-Words (for talk)Add clip to selected
-All laughAll clapAll run
-FormationChoose…LineRowCirclePodcast 2Interview 3Family 4Classroom
-Save project file
-Open project file
-Text to Video
-Topic
-MoodFunnyMotivationalEmotionalSeriousScreens61014
-Make my prompt
-Words: one screen per line, *star* the big word
-Use my scene captions
-PlayStopRecord video
-Convert to MP4
-ThemeCream and redNight and goldOceanFireSpeedSlowNormalFast
-Your handle
-Stickman presenterPop sounds
-Voiceover (MP3/WAV)
-In Create Prompt, type your idea, then tap Download Prompt TXT.
-Open Google AI Studio, upload the TXT file (or paste the prompt) and run it.
-Download the reply, or copy the code. If you get no file, reply “show text”.
-In Import & Play, import the file or paste the code, then tap Play.
-Add your voiceover if you have one. Scene times will fit the audio.
-Tap Record & Download Video. Keep the screen on and stay on this page until it finishes.
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StickGen — Creative Animation Studio</title>
+<meta name="theme-color" content="#0b0f17">
+<meta name="description" content="Create stickman stories, 2D cartoons, 3D scenes, text videos and animated clips with StickGen Studio.">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<meta property="og:title" content="StickGen — Creative Animation Studio">
+<meta property="og:description" content="A simple creative workspace for animated stories and videos.">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="over gone" id="board"><div class="lot" id="l2"></div><h2 id="bt"></h2><p id="bp"></p><button id="bn">Next</button></div>
+<div class="over" id="splash"><div class="lot" id="l1"></div><h1>StickGen Studio</h1></div>
+<main>
+<header><h1><img class="brand-mark" src="assets/stickgen-mark.svg" alt="">StickGen</h1><button id="heart" aria-label="Favourite this idea"><span>♥</span></button><button id="more" aria-label="Menu">⋮</button></header>
+<div id="menu">
+<label class="sw">Captions<input type="checkbox" id="capt" checked></label><label class="sw">Loop video<input type="checkbox" id="loop"></label><label class="sw">Black theme<input type="checkbox" id="ink"></label>
+<button id="srt">Download captions (SRT)</button><button id="thumb">Save thumbnail (PNG)</button><button id="wipe">Hold to clear project</button>
+</div>
+<nav><button data-tab="home" class="on">Home</button><button data-tab="create">Create</button><button data-tab="play">Player</button><button data-tab="code">Code</button><button data-tab="cast">Cast</button><button data-tab="help">Help</button></nav>
+<section id="home" class="on"><h2>What do you want to make?</h2><div id="grid"></div></section>
+<section id="text"><h2 id="th">Text video</h2><label>One line per screen<textarea id="tt" rows="6" placeholder="Big news!&#10;We are open today"></textarea></label><label>Colour<select id="tc"><option value="0">Sunset</option><option value="1">Ocean</option><option value="2">Forest</option><option value="3">Night</option></select></label><label>Shape<select id="ts"><option>9:16</option><option>16:9</option></select></label><button id="tgo">Make text video</button></section>
+<section id="create">
+<label>Video idea (required)<textarea id="idea" rows="3" placeholder="A story idea..."></textarea></label><button id="spark">Surprise me with an idea</button>
+<label>Video title<input id="title"></label><label>Audience<input id="audience" placeholder="Everybody"></label>
+<label>Character<select id="char"><option value="stickman">Stickman</option><option value="human_man">Human Man</option><option value="human_woman">Human Woman</option><option value="boy">Boy</option><option value="robot">Robot</option><option value="goat">Goat</option></select></label>
+<label>Mood<select id="mood"><option>Funny</option><option>Emotional</option><option>Serious</option><option>Educational</option></select></label><label>Animation style<select id="style"><option>Fast-paced</option><option>Slow and Calm</option></select></label><label>Format<select id="format"><option value="16:9">16:9 YouTube</option><option value="9:16">9:16 TikTok/Reels</option></select></label><label>Duration<select id="dur"><option value="30">30 seconds</option><option value="60">60 seconds</option></select></label>
+<div class="row"><button id="gen">Generate Prompt</button><button id="dl">Download Prompt TXT</button><button id="copy">Copy Prompt</button></div><label>Your prompt<textarea id="out" rows="10"></textarea></label></section>
+<section id="play">
+<div class="workshop-heading"><div><p class="eyebrow">WORKSHOP</p><h2 id="mode">Video player</h2><p class="workshop-note">Build your scenes, direct your characters and bring your story to life.</p></div><span class="workshop-chip">STICKGEN STUDIO</span></div>
+<label>Import Gemini File (.txt, .js, .json)<input type="file" id="file" accept=".txt,.js,.json,text/plain,application/json"></label><label>Paste Gemini Code Here<textarea id="paste" rows="4"></textarea></label><div class="row"><button id="load">Load Scenes</button><button id="demo">Load DEMO video</button></div><p id="msg" role="status">Load the demo or your Gemini scenes.</p>
+<label>Video shape<select id="shape"><option>16:9</option><option>9:16</option></select></label><details><summary>Realism systems (3D)</summary><label class="sw">Split compare: OFF | ON<input type="checkbox" id="split"></label><label>Before / after slider<input type="range" id="pos" min="5" max="95" value="50"></label><div id="fxs"></div></details>
+<label class="sw">3D mode<input type="checkbox" id="three" checked></label><label class="sw">Sounds and music<input type="checkbox" id="snd" checked></label>
+<label>Try a prop (all scenes)<select id="tryprop"><option value="">Each scene’s own prop</option></select></label><label>Try an action<select id="tryact"><option value="">Each scene’s own action</option></select></label><label>Try a place (all scenes)<select id="place"><option value="">Each scene’s own place</option></select></label>
+<div style="position:relative;width:fit-content;max-width:100%;margin:auto"><canvas id="cv" width="1280" height="720"></canvas><div id="cap"></div><div id="fps" style="position:absolute;top:16px;right:8px;background:#000a;color:#4ade80;padding:2px 8px;border-radius:6px;font-size:13px"></div></div><progress id="bar" max="1" value="0"></progress>
+<div class="row"><button id="pp">Play</button><button id="pause">Pause</button><button id="restart">Restart</button></div><div class="row"><button id="prev">Previous Scene</button><button id="next">Next Scene</button></div>
+<label>Upload voiceover (MP3/WAV)<input type="file" id="voice" accept="audio/*,.mp3,.wav"></label><div class="row"><button id="rec">Record &amp; Download Video</button></div><button class="vdl" hidden></button><button class="conv" hidden>Convert to MP4</button><p id="info"></p>
+<input id="find" type="search" placeholder="🔍" aria-label="Search scenes"><p>Tap a scene to edit it.</p>
+<div id="edit" hidden><label>Caption<input id="ec"></label><label>Action<select id="ea"></select></label><label>Place<select id="eb"></select></label><label>Prop<select id="epr"></select></label><label>Seconds<input id="ed" type="number" min="1" max="60"></label><div class="row"><button id="esave">Save</button><button id="ecopy">Duplicate</button><button id="eup">Move up</button><button id="edel">Delete</button></div></div><ol id="list"></ol></section>
+<section id="code"><label>Upload HTML file<input type="file" id="hfile" accept=".html,.htm,.txt,text/html"></label><label>Or paste HTML code<textarea id="hcode" rows="5"></textarea></label><label>Video length (seconds)<input type="number" id="hsec" value="15" min="1" max="300"></label><div class="row"><button id="hrun">Play</button><button id="hrec">Record (laptop)</button><button id="hfull">Full screen (phone)</button></div><p id="hmsg" role="status">Phone: start your screen recorder first, then tap Full screen.</p><button class="vdl" hidden></button><button class="conv" hidden>Convert to MP4</button><iframe id="hview" title="Animation preview" sandbox="allow-scripts" style="width:100%;height:70vh;border:0;background:#000"></iframe></section>
+<section id="cast"><h2>Cast Studio</h2><div class="row"><button id="cpod">🎙️ Podcast scene</button><button id="cadd">Add character</button><button id="call">Select all</button></div>
+<label class="sw">3D<input type="checkbox" id="c3d" checked></label><label class="sw">Auto camera cuts<input type="checkbox" id="cauto" checked></label><label>Shape<select id="cshape"><option>16:9</option><option>9:16</option></select></label><canvas id="ccv" width="1280" height="720" style="touch-action:none"></canvas>
+<div id="cfps"></div><label>Crowd: <span id="ccount">0</span> people<input type="range" id="crowd" min="0" max="100" value="0"></label><input type="range" id="chead" min="0" step="0.1" value="0" aria-label="Time"><div id="ctime"></div>
+<div class="row"><button id="cplay">Play</button><button id="cpause">Pause</button><button id="crec">Record video</button></div><button class="vdl" hidden></button><button class="conv" hidden>Convert to MP4</button><p id="cmsg" role="status">Tap a character, or drag to move.</p><div class="row" id="clist"></div>
+<div id="cprop"><div class="two"><label>Name<input data-k="name"></label><label>Name colour<input type="color" data-k="color"></label><label>Skin<input type="color" data-k="skin"></label><label>Hair<input type="color" data-k="hair"></label><label>Clothes<input type="color" data-k="clothes"></label><label>Height<input type="number" step=".1" min=".6" max="1.4" data-k="height"></label><label>Size<input type="number" step=".1" min=".4" max="1.6" data-k="scale"></label></div><div class="row"><button id="cflip">Flip</button><button id="cfront">Bring forward</button><button id="cback">Send back</button><button id="cdup">Duplicate</button><button id="chide">Hide / show</button><button id="clock">Lock</button><button id="cdel">Delete</button></div></div>
+<h2>Timeline</h2><div id="ctracks"></div><div class="two"><label>Action<select id="cact"></select></label><label>Video length<input type="number" id="clen"></label><label>From (s)<input type="number" id="cfrom" value="0" step=".5"></label><label>To (s)<input type="number" id="cto" value="3" step=".5"></label></div><label>Words (for talk)<input id="ctext"></label><button id="cclip">Add clip to selected</button>
+<div class="row"><button data-all="laugh">All laugh</button><button data-all="clap">All clap</button><button data-all="run">All run</button></div><label>Formation<select id="cform"><option value="">Choose…</option><option>Line</option><option>Row</option><option>Circle</option><option>Podcast 2</option><option>Interview 3</option><option>Family 4</option><option>Classroom</option></select></label><div class="row"><button id="csave">Save project file</button></div><label>Open project file<input type="file" id="copen" accept=".json,application/json"></label></section>
+<section id="kinetic"><h2>Text to Video</h2><label>Topic<input id="ktopic" placeholder="Exam week stress"></label><div class="two"><label>Mood<select id="kmood"><option>Funny</option><option>Motivational</option><option>Emotional</option><option>Serious</option></select></label><label>Screens<select id="kn"><option>6</option><option>10</option><option>14</option></select></label></div>
+<button id="kprompt">Make my prompt</button><textarea id="kout" rows="4" aria-label="Prompt" readonly></textarea><label>Words: one screen per line, *star* the big word<textarea id="ktext" rows="6"></textarea></label><button id="kuse">Use my scene captions</button><canvas id="kcv" width="720" height="1280"></canvas><div class="row"><button id="kplay">Play</button><button id="kpause">Stop</button><button id="krec">Record video</button></div><button class="vdl" hidden></button><button class="conv" hidden>Convert to MP4</button><p id="kmsg" role="status"></p>
+<div class="two"><label>Theme<select id="kth"><option value="cream">Cream and red</option><option value="night">Night and gold</option><option value="ocean">Ocean</option><option value="fire">Fire</option></select></label><label>Speed<select id="kspd"><option value=".45">Slow</option><option value=".3" selected>Normal</option><option value=".2">Fast</option></select></label></div><label>Your handle<input id="khandle" placeholder="@yourname"></label><label class="sw">Stickman presenter<input type="checkbox" id="kman"></label><label class="sw">Pop sounds<input type="checkbox" id="ksnd" checked></label><label>Voiceover (MP3/WAV)<input type="file" id="kvoice" accept="audio/*"></label></section>
+<section id="help"><ol><li>In Create Prompt, type your idea, then tap Download Prompt TXT.</li><li>Open Google AI Studio, upload the TXT file (or paste the prompt) and run it.</li><li>Download the reply, or copy the code. If you get no file, reply “show text”.</li><li>In Import &amp; Play, import the file or paste the code, then tap Play.</li><li>Add your voiceover if you have one. Scene times will fit the audio.</li><li>Tap Record &amp; Download Video. Keep the screen on and stay on this page until it finishes.</li></ol></section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+<script src="js/app.js" defer></script><script src="js/cast.js" defer></script><script src="js/kinetic.js" defer></script>
+</body></html>
