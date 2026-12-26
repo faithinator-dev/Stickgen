@@ -419,3 +419,5 @@ main.sg-legacy-source{display:none!important}
 @media(max-width:600px){.text-template-bar{grid-template-columns:1fr}.sg-workspace-tabs{overflow-x:auto;flex-wrap:nowrap}.sg-workspace-tabs button{flex:0 0 auto}}
 
 .sg-studio-textvideo #sg-preview-dock,.sg-studio-code #sg-preview-dock{display:none!important}
+
+.sg-studio-textvideo #sg-panel-script .sg-script-builder{display:none!important}.sg-studio-textvideo #sg-panel-audio>label:not(:has(#kvoice)),.sg-studio-textvideo #sg-panel-audio .sg-audio-note{display:none!important}#sg-panel-text>#text{display:none!important}
