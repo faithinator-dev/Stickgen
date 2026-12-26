@@ -1,14 +1,12 @@
 /* ===== KINETIC TEXT TO VIDEO ===== */
 (()=>{
 const cv=$('kcv'),g=cv.getContext('2d'),W=720,H=1280;
-const TH={cream:['#f8efe1','#241c1c','#c01c2c'],night:['#0f1020','#f5f3ea','#ffd23f'],ocean:['#e6f4f1','#0b2545','#0077b6'],fire:['#1a0b07','#fff3e6','#ff6b1a']};
+const TH={cream:['#f8efe1','#241c1c','#c01c2c'],night:['#0f1020','#f5f3ea','#ffd23f'],ocean:['#e6f4f1','#0b2545','#0077b6'],fire:['#1a0b07','#fff3e6','#ff6b1a'],lavender:['#171329','#f4eaff','#b99cff'],mint:['#e8fff5','#12372c','#0c9b73']};
 let blocks=[],T=0,len=0,playing=false,last=0,audio=null,node=null,rec=null,popped=-1;
 const font=s=>`700 ${s}px Oswald, "Arial Narrow", sans-serif-condensed, sans-serif`;
 function build(){
   const [bg,ink,hot]=TH[$('kth').value];
-  let src=$('ktext').value,lines;
-  if(/scenes\s*=|"caption"/.test(src)){try{lines=parse(src).map(s=>s.caption)}catch(e){$('kmsg').textContent='Could not read that scene code.';return false}}
-  else lines=src.split('\n');
+  let src=$('ktext').value,lines=src.split('\n');
   lines=lines.map(x=>x.trim()).filter(Boolean);
   if(!lines.length){$('kmsg').textContent='Type or paste your words first.';return false}
   let at=0;
@@ -50,13 +48,22 @@ function wall(b,fold,side){
   }
 }
 function draw(t){
-  const [bg,ink,hot]=TH[$('kth').value];g.fillStyle=bg;g.fillRect(0,0,W,H);
+  const [bg,ink,hot]=TH[$('kth').value];const template=$('ktpl')?.value||'bold';g.fillStyle=bg;g.fillRect(0,0,W,H);
+  if(template==='news'){g.fillStyle=hot;g.fillRect(0,0,W,150);g.fillStyle=bg;g.font=font(48);g.textAlign='left';g.fillText('BREAKING',52,98);}
+  if(template==='birthday'){g.globalAlpha=.22;for(let i=0;i<18;i++){g.fillStyle=i%2?hot:ink;g.beginPath();g.arc((i*137)%W,(i*211)%H,8+(i%4)*5,0,Math.PI*2);g.fill()}g.globalAlpha=1;}
+  if(template==='quote'){g.strokeStyle=hot;g.lineWidth=10;g.strokeRect(42,180,W-84,H-360);g.font=font(150);g.fillStyle=hot;g.textAlign='left';g.fillText('“',70,330);}
+  if(template==='explainer'){g.fillStyle=hot;g.fillRect(48,120,W-96,12);g.fillStyle=ink;g.font=font(32);g.textAlign='left';g.fillText('QUICK EXPLAINER',52,90);}
+  if(template==='promo'){g.fillStyle=hot;g.fillRect(0,H-260,W,260);g.fillStyle=bg;g.font=font(54);g.textAlign='center';g.fillText('LEARN MORE',W/2,H-155);}
+  if(template==='minimal'){g.fillStyle=hot;g.fillRect(0,H*.78,W,8);}
+  if(template==='cinematic'){g.fillStyle='#000';g.fillRect(0,0,W,120);g.fillRect(0,H-120,W,120);}
+  if(template==='comic'){g.strokeStyle=hot;g.lineWidth=18;g.strokeRect(24,24,W-48,H-48);}
+  if(template==='countdown'){g.fillStyle=hot;g.font=font(320);g.textAlign='center';g.globalAlpha=.16;g.fillText(String(Math.max(1,blocks.findIndex(b=>t<b.end)+1)),W/2,H*.62);g.globalAlpha=1;}
   let i=blocks.findIndex(b=>t<b.end);if(i<0)i=blocks.length-1;
   if(i>=0){
     const b=blocks[i],prev=blocks[i-1],k=Math.min(1,(t-b.start)/.45),e=k*k*(3-2*k),side=i%2?-1:1;
     if(prev){paint(prev,1e9);g.globalAlpha=1-.1*e;wall(prev,e,side);g.globalAlpha=1}
-    paint(b,t);const zoom=1+Math.min(.06,(t-b.start)*.02);
-    g.save();g.translate(W/2-(prev?side*W*.12:0),H*(prev?.56:.48));g.scale(zoom,zoom);g.drawImage(b.c,-b.c.width/2,-b.c.height/2);g.restore();
+    paint(b,t);const zoom=1+Math.min(.06,(t-b.start)*.02);let y=H*(prev?.56:.48),x=W/2-(prev?side*W*.12:0);if(template==='explainer'||template==='minimal')y=H*.45;if(template==='cinematic')y=H*.5;if(template==='promo')y=H*.42;
+    g.save();g.translate(x,y);g.scale(zoom,zoom);if(template==='comic')g.rotate(Math.sin(t*3)*.012);if(template==='birthday')g.rotate(Math.sin(t*2)*.008);g.drawImage(b.c,-b.c.width/2,-b.c.height/2);g.restore();
   }
   if($('kman').checked){ /* stickman presenter */
     const x=W*.5,y=H-120,s=Math.sin(t*6);g.strokeStyle=ink;g.lineWidth=9;g.lineCap='round';g.beginPath();g.arc(x,y-130,28,0,7);
@@ -76,7 +83,7 @@ function frame(now){
   last=now;draw(T);
 }
 $('kplay').onclick=()=>{if(!rec)start()};$('kpause').onclick=stop;
-$('kuse').onclick=()=>{if(!scenes.length){$('kmsg').textContent='No scenes yet. Load some in the Player first.';return}$('ktext').value=scenes.map(s=>s.caption).join('\n');build();T=len};
+
 $('kprompt').onclick=async()=>{
   const topic=$('ktopic').value.trim();if(!topic){$('kmsg').textContent='Type a topic first.';return}
   const text=`Write a short vertical video script about: ${topic}
@@ -98,7 +105,7 @@ $('krec').onclick=async()=>{
   r.onstop=()=>{rec=null;stream.getTracks().forEach(t=>t.stop());$('krec').textContent='Record video';if(chunks.length)keep(new Blob(chunks,{type}),'stickgen-text.'+(type.includes('mp4')?'mp4':'webm'));else $('kmsg').textContent='No video data was recorded.'};
   rec=r;r.start(500);$('krec').textContent='Stop and save';
 };
-for(const id of ['ktext','kth','kspd','kman','khandle'])$(id).addEventListener('input',()=>{if(!playing&&$('ktext').value.trim()&&build())T=len-.7});
+for(const id of ['ktext','kth','kspd','kman','khandle','ktpl'])$(id).addEventListener('input',()=>{if(!playing&&$('ktext').value.trim()&&build())T=len-.7});
 $('ktext').value='Your big day is *tomorrow,*\nbut your plan is still *empty.*\nStart with one *small* step\nand just *begin.*';
 const ready=()=>{build();T=len-.7};ready();if(document.fonts)document.fonts.load(font(50)).then(ready,ready);
 requestAnimationFrame(frame);
