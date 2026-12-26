@@ -60,3 +60,10 @@ body{min-width:0}
 .sg-motion-controls .sg-motion-check{grid-column:1/-1;display:flex;align-items:center;gap:9px;padding-top:10px;border-top:1px solid var(--line);color:#aebdce;font-weight:500}
 .sg-motion-controls .sg-motion-check input{flex:0 0 auto;width:17px;height:17px;accent-color:var(--go)}
 @media(max-width:420px){.sg-motion-controls{grid-template-columns:1fr;gap:10px;padding:11px}.sg-motion-controls .sg-motion-check{grid-column:1}}
+
+/* Character preset browser: wraps cleanly on phones and keeps selects usable. */
+.character-library-tools{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:9px;margin:12px 0 5px;align-items:center}
+.character-library-tools input,.character-library-tools select{width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+#clibrary-status{margin:4px 0 12px;color:var(--muted,#9aa9ba);font-size:.78rem}
+#cprop select{width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+@media(max-width:600px){.character-library-tools{grid-template-columns:minmax(0,1fr);gap:8px}.character-library-tools button{width:100%}}
