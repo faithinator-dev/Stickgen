@@ -67,3 +67,6 @@ button:focus-visible,a:focus-visible,[role=button]:focus-visible{outline:3px sol
 .fx-demo{min-width:0}
 .fx-demo input,.fx-demo select,.fx-demo textarea{max-width:100%;min-width:0}
 @media(prefers-reduced-motion:reduce){.fx-card:hover{transform:none}}
+
+/* Accessibility and responsive interaction repairs */
+.fx-profile{display:none}.fx-profile.show{display:block}.fx-profile-wrap{position:relative}.fx-profile{z-index:12}.fx-editable a{color:var(--go);text-decoration:underline}body.workspace-open{scroll-padding-top:80px}nav button{touch-action:manipulation}@media(max-width:600px){.fx-profile{max-width:calc(100vw - 48px)}.fx-tooltip:after{max-width:min(220px,calc(100vw - 40px));white-space:normal}}
