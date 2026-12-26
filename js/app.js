@@ -1035,7 +1035,7 @@ const categories=[
  ['📖','Story Time','idea','The tortoise who wanted to fly'],
  ['❤️','Health Tips','idea','Why you should wash your hands'],
  ['💰','Money Lesson','idea','How to save from small income'],
- ['🎙️','Podcast & Cast','cast'],['💻','Code to Video','code'],['❓','How to Use StickGen','help']
+ ['✨','Effects Playground','effects'],['🎙️','Podcast & Cast','cast'],['💻','Code to Video','code'],['❓','How to Use StickGen','help']
 ];
 categories.forEach(([symbol,name,type,data])=>{
  const b=document.createElement('button');b.type='button';b.innerHTML='<b>'+symbol+'</b><span>'+name+'</span>';b.setAttribute('aria-label',name);
