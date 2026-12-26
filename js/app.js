@@ -1339,6 +1339,11 @@ function setPlayerOrientation(portrait){
 window.StickGenSetOrientation=setPlayerOrientation;
 
 function wirePlayerControls(){
+  const oldProgress=$('bar');
+  if(oldProgress&&oldProgress.tagName==='PROGRESS'){
+    const slider=document.createElement('input');slider.type='range';slider.id='bar';slider.min='0';slider.max='1';slider.step='0.001';slider.value='0';slider.setAttribute('aria-label','Seek through video');
+    oldProgress.replaceWith(slider);
+  }
   fillSelect('tryprop',PROP,'Each scene’s own prop');
   fillSelect('tryact',ACT,'Each scene’s own action');
   fillSelect('place',BG,'Each scene’s own place');
