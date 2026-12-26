@@ -77,3 +77,11 @@ body{min-width:0}
 .rig-controls input[type=range]{width:100%;min-width:0;accent-color:var(--accent,#7c9cff)}
 .rig-pose-editor button{max-width:100%}
 @media(max-width:560px){.rig-controls{grid-template-columns:minmax(0,1fr)}.rig-pose-editor{padding:11px}.rig-controls label{font-size:.86rem}}
+
+/* Advanced character face, hand and keyframe controls */
+.rig-extra-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.rig-extra-controls label{display:flex;flex-direction:column;gap:6px;min-width:0}
+.rig-extra-controls select{width:100%;max-width:100%}
+.rig-key-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.rig-key-actions button{flex:1 1 190px;min-width:0}
+@media(max-width:560px){.rig-extra-controls{grid-template-columns:minmax(0,1fr)}.rig-key-actions button{flex-basis:100%}}
