@@ -982,12 +982,12 @@ async function play(){
   last=performance.now();playing=true;renderPlayerFrame();startPlayerLoop();return true;
 }
 function info(){
-  if(!scenes.length)return;
+  if(!scenes.length){$('info').textContent='No scenes yet. Paste AI scenes or create a script below.';$('list').replaceChildren();return;}
   $('info').textContent=`Total Scenes: ${scenes.length}. Total Duration: ${total().toFixed(1)} seconds${audio?' (fitted to voiceover)':''}.`;
   $('list').replaceChildren(...scenes.map(s=>{const li=document.createElement('li');li.textContent=`${s.caption} (${s.action})`;
     li.onclick=()=>openEdit(s);return li}));
 }
-function use(list){if(recorder)return;pause();scenes=list;time=0;if(audio)audio.currentTime=0;info();store();renderPlayerFrame();$('msg').textContent='Scenes loaded. Tap Play.';
+function use(list){if(recorder)return;pause();scenes=list;selectedSceneIndex=-1;if($('edit'))$('edit').hidden=true;time=0;if(audio)audio.currentTime=0;info();store();renderPlayerFrame();$('msg').textContent='Scenes loaded. Tap Play.';
   $('list').classList.add('loading');setTimeout(()=>$('list').classList.remove('loading'),700)}
 function load(text){try{use(parse(text))}catch(e){$('msg').textContent='Could not read the scenes. Ask Gemini to “show text”, then paste the full code from const scenes = [ to ];'}}
 $('load').onclick=()=>load($('paste').value);
@@ -1231,7 +1231,7 @@ function drawPlayer2d(ctx,scene,t,progress,W,H){
     ctx.fillStyle=scheme[1];
     lines.forEach((value,i)=>ctx.fillText(value,W/2,H*.53-totalHeight/2+i*lineHeight));
     ctx.fillStyle=scheme[2];ctx.fillRect(W*.36,H*.74,W*.28,Math.max(3,H*.006));
-    ctx.textBaseline='alphabetic';drawPlayerCaption(ctx,scene.caption,W,H,scheme[0],scheme[1]);return;
+    ctx.textBaseline='alphabetic';return;
   }
 
   const scale=Math.min(W/1280,H/720);
