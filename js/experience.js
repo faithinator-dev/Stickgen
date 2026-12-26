@@ -144,6 +144,14 @@
     document.querySelectorAll('#play .row').forEach(row => { if (!row.querySelector('button,input,select,textarea')) row.remove(); });
 
     bindShell();
+    const sceneList = $('list');
+    if (sceneList && window.MutationObserver) {
+      const previewObserver = new MutationObserver(() => {
+        const hasScenes = sceneList.children.length > 0;
+        $('sg-empty-preview').hidden = hasScenes;
+      });
+      previewObserver.observe(sceneList, {childList:true});
+    }
     renderSelectedTool(selectedTool);
     selectPanel('scenes');
     showPage('landing');
@@ -213,7 +221,7 @@
   function openPrompt(tool) {
     selectedTool = tool;
     renderSelectedTool(tool);
-    if (!$('idea').value.trim()) $('idea').value = tool.sample || '';
+    $('idea').value = tool.sample || '';
     $('out').value = '';
     $('prompt-status').textContent = 'Review the idea and generate a prompt for your AI assistant.';
     $('sg-open-workshop').disabled = true;
