@@ -51,3 +51,12 @@ body{min-width:0}
  .sg-transport button.sg-icon-control#pp{flex-basis:36px;width:36px;min-width:36px;height:36px;min-height:36px}
  .sg-workspace-tabs button{min-width:60px}
 }
+
+/* AI motion and direction controls */
+.sg-motion-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:13px 0 16px;padding:14px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,#ffffff08,#ffffff03)}
+.sg-motion-controls>div{display:grid;gap:6px;min-width:0}
+.sg-motion-controls label{margin:0;color:#dbe5f0;font-size:.72rem;font-weight:650}
+.sg-motion-controls select{width:100%;min-width:0;max-width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;background:#101a28;color:#edf4fa;font-size:.75rem}
+.sg-motion-controls .sg-motion-check{grid-column:1/-1;display:flex;align-items:center;gap:9px;padding-top:10px;border-top:1px solid var(--line);color:#aebdce;font-weight:500}
+.sg-motion-controls .sg-motion-check input{flex:0 0 auto;width:17px;height:17px;accent-color:var(--go)}
+@media(max-width:420px){.sg-motion-controls{grid-template-columns:1fr;gap:10px;padding:11px}.sg-motion-controls .sg-motion-check{grid-column:1}}
