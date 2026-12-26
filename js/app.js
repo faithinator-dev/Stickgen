@@ -1018,6 +1018,7 @@ function showTab(id){
   scrollTo({top:0,behavior:'smooth'});
 }
 document.querySelectorAll('nav [data-tab]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('menu').classList.remove('open')});
 const categories=[
  ['🔠','Text to Video','kin'],['✏️','2D Animation','2d'],['🧊','3D Stickman Video','3d'],
  ['💬','Quote Reel','text','Start small.\\nStay steady.\\nYou will get there.'],
@@ -1069,4 +1070,19 @@ $('tgo').onclick=()=>{
  openPlayer('Text Video',false);play();
 };
 $('find').oninput=()=>[...$('list').children].forEach(li=>li.hidden=!li.textContent.toLowerCase().includes($('find').value.toLowerCase()));
+$('rec').onclick=async()=>{
+ if(recorder){if(recorder.state!=='inactive')recorder.stop();return}
+ const canvas=$('cv');if(!window.MediaRecorder||!canvas.captureStream){$('info').textContent='This browser cannot record canvas video.';return}
+ if(!scenes.length){$('info').textContent='Load or create scenes before recording.';return}
+ const stream=canvas.captureStream(30);let audioStream=null;
+ try{if(audio&&typeof audio.captureStream==='function')audioStream=audio.captureStream();if(audioStream)audioStream.getAudioTracks().forEach(t=>stream.addTrack(t))}catch(e){$('info').textContent='Recording video without voiceover audio: audio capture is unavailable.'}
+ const type=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm','video/mp4'].find(t=>MediaRecorder.isTypeSupported(t));
+ if(!type){stream.getTracks().forEach(t=>t.stop());$('info').textContent='This browser does not support a recording format StickGen can save. Try Chrome or Firefox.';return}
+ const chunks=[];const r=new MediaRecorder(stream,{mimeType:type,videoBitsPerSecond:5000000});
+ r.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+ r.onerror=()=>{$('info').textContent='The browser stopped recording because of an error.'};
+ r.onstop=()=>{recorder=null;pause();stream.getTracks().forEach(t=>t.stop());$('rec').textContent='Record & Download Video';if(chunks.length){save(new Blob(chunks,{type}),'stickgen-video.'+(type.includes('mp4')?'mp4':'webm'));$('info').textContent='Your video recording is ready.'}else $('info').textContent='No video data was captured. Try recording again.'};
+ if(!await play()){stream.getTracks().forEach(t=>t.stop());return}
+ recorder=r;r.start(500);$('rec').textContent='Stop & Save Video';$('info').textContent='Recording… Keep this tab open until you stop and save.';
+};
 $('ink').dispatchEvent(new Event('change'));
