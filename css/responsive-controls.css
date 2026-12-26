@@ -67,3 +67,13 @@ body{min-width:0}
 #clibrary-status{margin:4px 0 12px;color:var(--muted,#9aa9ba);font-size:.78rem}
 #cprop select{width:100%;min-width:0;max-width:100%;box-sizing:border-box}
 @media(max-width:600px){.character-library-tools{grid-template-columns:minmax(0,1fr);gap:8px}.character-library-tools button{width:100%}}
+
+/* Character rig pose editor */
+.rig-pose-editor{margin:18px 0;padding:14px;border:1px solid var(--line,#293548);border-radius:14px;background:rgba(20,28,42,.72)}
+.rig-pose-editor summary{cursor:pointer;font-weight:700;padding:4px 0}
+.rig-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.rig-controls label{display:flex;flex-direction:column;gap:6px;min-width:0;font-size:.9rem}
+.rig-controls output{color:var(--accent,#8bb8ff);font-variant-numeric:tabular-nums;font-weight:700}
+.rig-controls input[type=range]{width:100%;min-width:0;accent-color:var(--accent,#7c9cff)}
+.rig-pose-editor button{max-width:100%}
+@media(max-width:560px){.rig-controls{grid-template-columns:minmax(0,1fr)}.rig-pose-editor{padding:11px}.rig-controls label{font-size:.86rem}}
