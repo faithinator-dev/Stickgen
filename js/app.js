@@ -313,12 +313,6 @@ const PROP=['none',...Object.keys(PROPS)];
 const CAM=['static','zoom_in','zoom_out','shake'];
 const CHARS=['stickman','human_man','human_woman','boy','robot','goat'];
 
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
-  document.querySelectorAll('nav button,section').forEach(e=>e.classList.remove('on'));
-  b.classList.add('on');$(b.dataset.tab).classList.add('on');if(b.dataset.tab==='home'){document.body.classList.remove('workspace-open')}else{document.body.classList.add('workspace-open');$('workspace-name').textContent=({create:'Prompt Workshop',play:'Animation Workshop',code:'Code Animation Workshop',cast:'Cast Workshop',help:'Help & Guides'}[b.dataset.tab]||'StickGen Workshop')}
-  if(b.dataset.tab!=='play'&&!recorder)pause();
-});
-
 /* PROMPT */
 function makePrompt(){
   const v=id=>$(id).value.trim();
