@@ -410,3 +410,10 @@ main.sg-legacy-source{display:none!important}
 .sg-preview-progress input[type=range]::-moz-range-track{height:4px;border-radius:8px;background:#34445a}
 .sg-preview-progress input[type=range]::-webkit-slider-thumb{width:12px;height:12px;margin-top:-4px;border:2px solid #0d1622;border-radius:50%;background:var(--go);box-shadow:0 0 0 3px #c9f36a25}
 .sg-preview-progress input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid #0d1622;border-radius:50%;background:var(--go);box-shadow:0 0 0 3px #c9f36a25}
+
+/* Separate studio navigation and text-video template controls */
+.sg-workspace-tabs [hidden]{display:none!important}
+.sg-studio-effects #sg-workspace-tabs [data-panel]:not([data-panel="effects"]){display:none!important}.sg-studio-effects #sg-preview-dock{display:none!important}.sg-studio-effects #sg-panel-effects{padding:0}
+.text-template-bar{display:grid;grid-template-columns:1.3fr 1fr;gap:12px;margin:14px 0}.text-template-bar label{min-width:0}
+#kinetic #kcv{display:block;width:min(100%,420px);height:auto;max-height:72vh;aspect-ratio:9/16;margin:14px auto;border:1px solid var(--line);border-radius:14px;background:#111;box-shadow:0 14px 36px #0005}
+@media(max-width:600px){.text-template-bar{grid-template-columns:1fr}.sg-workspace-tabs{overflow-x:auto;flex-wrap:nowrap}.sg-workspace-tabs button{flex:0 0 auto}}
