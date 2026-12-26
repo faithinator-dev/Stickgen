@@ -269,8 +269,8 @@
     const movement = $('sg-motion-level')?.value || 'detailed';
     const continuity = $('sg-continuity')?.checked !== false;
     const ideaContext = idea.toLowerCase();
-    const vehicleWords = /\\b(car|cars|vehicle|vehicles|bus|buses|danfo|keke|tricycle|motorcycle|bike|bicycle|truck|van|taxi|train|airplane|boat|ship|driving|ride|riding|passenger|driver)\\b/;
-    const animalWords = /\\b(animal|animals|dog|dogs|puppy|cat|cats|kitten|horse|horses|goat|goats|cow|cows|sheep|lion|lions|elephant|elephants|monkey|monkeys|bird|birds|chicken|chickens|duck|rabbit|rabbits|snake|fish|pet|pets|wildlife)\\b/;
+    const vehicleWords = /\b(car|cars|vehicle|vehicles|bus|buses|danfo|keke|tricycle|motorcycle|bike|bicycle|truck|van|taxi|train|airplane|boat|ship|driving|ride|riding|passenger|driver)\b/;
+    const animalWords = /\b(animal|animals|dog|dogs|puppy|cat|cats|kitten|horse|horses|goat|goats|cow|cows|sheep|lion|lions|elephant|elephants|monkey|monkeys|bird|birds|chicken|chickens|duck|rabbit|rabbits|snake|fish|pet|pets|wildlife)\b/;
     const hasVehicles = vehicleWords.test(ideaContext);
     const hasAnimals = animalWords.test(ideaContext);
     const common = 'Keep the result original and easy to edit. Avoid copyrighted characters, logos, lyrics or copied scripts. Never invent unsupported action, character, background, prop or camera values.';
