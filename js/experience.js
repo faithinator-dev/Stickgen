@@ -75,7 +75,11 @@
       <section class="sg-page" id="sg-prompt-page" aria-label="AI prompt builder">
         <div class="sg-subhead"><button class="sg-back" id="sg-prompt-back" type="button">← <span>All tools</span></button><div class="sg-subhead-copy"><span class="sg-kicker">STEP 02 / PROMPT BUILDER</span><h1 id="sg-prompt-title">Create your AI prompt</h1><p id="sg-prompt-description">Tell your AI assistant what you want to create.</p></div><span class="sg-step-pill">PROMPT <b>02</b> / 03</span></div>
         <div class="sg-prompt-layout"><aside class="sg-prompt-aside"><div class="sg-picked-tool"><span id="sg-picked-icon">✦</span><div><small>SELECTED WORKSPACE</small><b id="sg-picked-name">AI Story Animation</b></div></div><div class="sg-aside-tip"><span>✦</span><b>How this works</b><p>StickGen prepares a detailed instruction for your chosen tool. Copy it into Gemini, ChatGPT or another AI assistant. Bring the generated scenes or code back here to edit.</p></div><ol class="sg-step-list"><li class="done"><b>01</b> Choose a tool</li><li class="current"><b>02</b> Generate a prompt</li><li><b>03</b> Edit your video</li></ol></aside>
-          <div class="sg-prompt-main"><div class="sg-ai-row"><label for="sg-ai-provider">AI assistant</label><select id="sg-ai-provider"><option>Google Gemini</option><option>ChatGPT</option><option>Claude</option><option>Other AI assistant</option></select></div><div id="sg-create-slot"></div><div class="sg-prompt-footer"><p>Good prompts give your AI clear instructions, a format and a result to return.</p><button class="sg-primary" id="sg-open-workshop" disabled>Continue to workshop <span>→</span></button></div></div>
+          <div class="sg-prompt-main"><div class="sg-ai-row"><label for="sg-ai-provider">AI assistant</label><select id="sg-ai-provider"><option>Google Gemini</option><option>ChatGPT</option><option>Claude</option><option>Other AI assistant</option></select></div><div class="sg-motion-controls" id="sg-motion-controls">
+  <div><label for="sg-physics-level">Physics control</label><select id="sg-physics-level"><option value="grounded">Grounded / believable</option><option value="cinematic">Cinematic but believable</option><option value="stylized">Stylized cartoon physics</option></select></div>
+  <div><label for="sg-motion-level">Movement detail</label><select id="sg-motion-level"><option value="detailed">Detailed natural movement</option><option value="subtle">Subtle movement</option><option value="energetic">Energetic movement</option></select></div>
+  <label class="sg-motion-check"><input type="checkbox" id="sg-continuity" checked> Keep characters, objects and locations consistent between scenes</label>
+</div><div id="sg-create-slot"></div><div class="sg-prompt-footer"><p>Good prompts give your AI clear instructions, a format and a result to return.</p><button class="sg-primary" id="sg-open-workshop" disabled>Continue to workshop <span>→</span></button></div></div>
         </div>
       </section>
       <section class="sg-page" id="sg-workshop" aria-label="Video editing workshop">
@@ -85,10 +89,10 @@
           <div class="sg-transport"><div class="sg-transport-left" id="sg-transport-left"></div><div class="sg-transport-right" id="sg-transport-right"><button id="sg-skip-back" type="button" aria-label="Back five seconds">−5s</button><button id="sg-skip-forward" type="button" aria-label="Forward five seconds">+5s</button><button id="sg-fullscreen" type="button" aria-label="Full screen preview">⛶</button><button id="sg-orientation" type="button" aria-label="Toggle video orientation">▯</button></div></div>
           <div class="sg-preview-progress" id="sg-progress-slot"></div></div>
           <div class="sg-workspace-tabs" id="sg-workspace-tabs" role="tablist" aria-label="Video editing panels">
-            <button class="active" data-panel="scenes" role="tab" aria-selected="true"><span>▤</span>Scenes</button><button data-panel="audio" role="tab" aria-selected="false"><span>♫</span>Audio</button><button data-panel="script" role="tab" aria-selected="false"><span>✎</span>Script</button><button data-panel="characters" role="tab" aria-selected="false"><span>◉</span>Cast</button><button data-panel="text" role="tab" aria-selected="false"><span>T</span>Text</button><button data-panel="code" role="tab" aria-selected="false"><span>⌘</span>Code</button><button data-panel="effects" role="tab" aria-selected="false"><span>✧</span>Effects</button><button data-panel="settings" role="tab" aria-selected="false"><span>⚙</span>Settings</button>
+            <button class="active" data-panel="scenes" role="tab" aria-selected="true"><span>▤</span>Scenes</button><button data-panel="audio" role="tab" aria-selected="false"><span>♫</span>Audio</button><button data-panel="script" role="tab" aria-selected="false"><span>✎</span>Script</button><button data-panel="characters" role="tab" aria-selected="false"><span>◉</span>Cast</button><button data-panel="text" role="tab" aria-selected="false"><span>T</span>Text</button><button data-panel="code" role="tab" aria-selected="false"><span>⌘</span>Code</button><button data-panel="effects" role="tab" aria-selected="false"><span>✧</span>Effects</button><button data-panel="settings" role="tab" aria-selected="false"><span>⚙</span>Settings</button><button data-panel="objects" role="tab" aria-selected="false"><span>◈</span>Objects</button>
           </div></div>
         <div class="sg-workspace-body"><div class="sg-panel-caption"><div><span class="sg-kicker" id="sg-panel-kicker">BUILD YOUR STORY</span><h2 id="sg-panel-title">Scenes</h2></div><span id="sg-panel-hint">Paste your AI-generated scenes below.</span></div>
-          <div class="sg-tab-panel active" id="sg-panel-scenes"></div><div class="sg-tab-panel" id="sg-panel-audio"></div><div class="sg-tab-panel" id="sg-panel-script"></div><div class="sg-tab-panel" id="sg-panel-characters"></div><div class="sg-tab-panel" id="sg-panel-text"></div><div class="sg-tab-panel" id="sg-panel-code"></div><div class="sg-tab-panel" id="sg-panel-effects"></div><div class="sg-tab-panel" id="sg-panel-settings"></div>
+          <div class="sg-tab-panel active" id="sg-panel-scenes"></div><div class="sg-tab-panel" id="sg-panel-audio"></div><div class="sg-tab-panel" id="sg-panel-script"></div><div class="sg-tab-panel" id="sg-panel-characters"></div><div class="sg-tab-panel" id="sg-panel-text"></div><div class="sg-tab-panel" id="sg-panel-code"></div><div class="sg-tab-panel" id="sg-panel-effects"></div><div class="sg-tab-panel" id="sg-panel-settings"></div><div class="sg-tab-panel" id="sg-panel-objects"></div>
         </div>
       </section>
     `);
@@ -160,6 +164,7 @@
     }
     renderSelectedTool(selectedTool);
     selectPanel('scenes');
+    if (window.StickGenObjectEngine) window.StickGenObjectEngine.mount($('sg-panel-objects'));
     showPage('landing');
 
     const splash = $('splash');
@@ -261,11 +266,36 @@
     const audience = $('audience').value.trim() || 'General audience';
     const mood = $('mood').value, style = $('style').value, character = $('char').value;
     const format = $('format').value, duration = $('dur').value;
-    const common = 'Keep the result original and easy to edit. Avoid copyrighted characters, logos, lyrics or copied scripts.';
+    const physics = $('sg-physics-level')?.value || 'grounded';
+    const movement = $('sg-motion-level')?.value || 'detailed';
+    const continuity = $('sg-continuity')?.checked !== false;
+    const ideaContext = idea.toLowerCase();
+    const vehicleWords = /\b(car|cars|vehicle|vehicles|bus|buses|danfo|keke|tricycle|motorcycle|bike|bicycle|truck|van|taxi|train|airplane|boat|ship|driving|ride|riding|passenger|driver)\b/;
+    const animalWords = /\b(animal|animals|dog|dogs|puppy|cat|cats|kitten|horse|horses|goat|goats|cow|cows|sheep|lion|lions|elephant|elephants|monkey|monkeys|bird|birds|chicken|chickens|duck|rabbit|rabbits|snake|fish|pet|pets|wildlife)\b/;
+    const hasVehicles = vehicleWords.test(ideaContext);
+    const hasAnimals = animalWords.test(ideaContext);
+    const common = 'Keep the result original and easy to edit. Avoid copyrighted characters, logos, lyrics or copied scripts. Never invent unsupported action, character, background, prop or camera values.';
+
+    const motionRules = 'PHYSICS AND MOTION DIRECTION: Physics profile = ' + physics + '. Movement detail = ' + movement + '. ' +
+      (physics === 'grounded'
+        ? 'Use believable gravity, weight, inertia, momentum, friction, balance, contact and collision responses. Objects must not float, pass through surfaces, teleport or change size. Characters must have stable footing and believable centre of mass. A push must cause a proportionate reaction; a landing must absorb impact; moving objects must accelerate and decelerate rather than instantly changing speed.'
+        : physics === 'cinematic'
+          ? 'Use cinematic anticipation, follow-through and controlled exaggeration, but preserve believable gravity, weight, momentum, balance, collisions and contact with the environment. No floating, clipping, teleporting or weightless motion.'
+          : 'Use expressive cartoon squash-and-stretch and readable reactions, while keeping clear cause and effect, consistent gravity, grounded feet and coherent object collisions.') +
+      ' MOVEMENT: Plan each action as a readable sequence with preparation, main action and settle/follow-through. Walking and running need alternating steps, planted feet and matching arm swings; turns need body and head rotation; sitting must place the character on a seat; standing must show a stable final pose. Match movement speed to the time available. Do not repeat the same generic walking pose in every scene. Use only supported actions: idle, talking, walking, pointing, thinking, surprised, happy, sad, angry, waving, sitting, running, fall.\\n';
+    const continuityRules = continuity
+      ? 'CONTINUITY: Keep each character identity, proportions, clothing, colours, props, vehicle design, screen direction, environment and time of day consistent across connected scenes. Track where every character and object is. Do not make objects appear or disappear without an action. Maintain left/right screen position and camera geography between consecutive shots.\\n'
+      : 'Continuity may change only when the story clearly moves to a new location or time.\\n';
+    const vehicleRules = hasVehicles
+      ? 'VEHICLE SCENES (REQUIRED because the idea mentions transport): Show the actual named vehicle as a visible, recognisable prop in every scene where it is present. Use supported prop values such as car, bus, danfo_bus, keke, okada, bicycle, truck, airplane, boat or train. If a character is travelling inside a vehicle, set prop to the matching vehicle and action to sitting; stage the character visibly inside the cabin or passenger area, not standing beside it or floating above it. Show wheels, road contact and direction of travel for road vehicles. Keep the same vehicle present and visually consistent across consecutive travel scenes. A driver must be seated at the controls; passengers must be seated. Do not depict a car journey with no car visible.\\n'
+      : 'If the story introduces a vehicle, show the correct vehicle as a visible prop in that scene and keep it consistent while it remains present.\\n';
+    const animalRules = hasAnimals
+      ? 'ANIMAL CHARACTER RULES (REQUIRED): Every animal named in the story must look like that actual species redesigned as a stick-figure animal. In the scene data set character to stickman and animalType to the exact species name (dog, cat, horse, cow, sheep, goat, lion, elephant, monkey, bird, duck, rabbit, snake or fish). Never put a species name into character. Do NOT turn animals into humans, human stickmen wearing animal ears, mascots, emoji or ordinary people. Preserve species anatomy and silhouette: correct head and muzzle/beak, ears/horns, tail, body posture and animal-specific legs/feet (four-legged animals must be quadrupeds, birds must have wings and beaks, snakes must have long flexible bodies). Keep proportions recognisable and consistent in every shot. Animals move with species-appropriate gait and weight shifts; dogs trot/run on four legs, horses gallop with a coordinated four-beat gait, birds flap and land with wings, etc. If the current StickGen character renderer cannot represent a requested species, do not silently substitute a human; keep the species explicit in the scene description and flag that a species-specific animal rig is needed.\\n'
+      : 'If an animal appears, preserve its real species anatomy in a stick-figure design; never humanise it.\\n';
 
     let prompt;
     if (selectedTool.kind === 'scenes') {
-      prompt = 'You are a storyboard writer creating a video plan for StickGen Studio.\\nAI assistant: ' + provider + '.\\nTool: ' + selectedTool.title + '.\\nIdea: ' + idea + '.\\nTitle: ' + title + '. Audience: ' + audience + '.\\nMood: ' + mood + '. Animation style: ' + style + '. Main character: ' + character + '.\\nFormat: ' + format + '. Target duration: ' + duration + ' seconds.\\n\\nReturn ONLY JavaScript code in this exact format:\\nconst scenes = [\\n  { "duration": 4, "caption": "A short caption", "character": "' + character + '", "action": "talking", "expression": "neutral", "background": "white", "prop": "none", "camera": "zoom_in" }\\n];\\n\\nCreate 4 to 12 scenes whose durations add up to exactly ' + duration + ' seconds. Captions must be 12 words or fewer. Allowed characters: stickman, human_man, human_woman, boy, robot, goat. Allowed actions: idle, talking, walking, pointing, thinking, surprised, happy, sad, angry, waving, sitting, running, fall. Allowed expressions: neutral, happy, sad, angry, surprised, thinking. Allowed camera values: static, zoom_in, zoom_out, shake. Use valid simple background and prop values. ' + common + '\\nIf you cannot attach a .js file, show the complete code as text.';
+      prompt = 'You are a professional animation director and storyboard artist creating a precise, editable scene plan for StickGen Studio.\\nAI assistant: ' + provider + '.\\nTool: ' + selectedTool.title + '.\\nIdea: ' + idea + '.\\nTitle: ' + title + '. Audience: ' + audience + '.\\nMood: ' + mood + '. Animation style: ' + style + '. Main character: ' + character + '.\\nFormat: ' + format + '. Target duration: ' + duration + ' seconds.\\n\\n' + motionRules + continuityRules + vehicleRules + animalRules + 'STAGING: Every scene must describe a clear action, location, prop and camera choice. Make props match what the character touches or uses. A character cannot hold, sit in, drive or walk through an object that is not present. Use camera changes only when they help the story.\\n\\nReturn ONLY JavaScript code in this exact format:\\nconst scenes = [\\n  { "duration": 4, "caption": "A short caption", "character": "' + character + '", "action": "talking", "expression": "neutral", "background": "street", "prop": "car", "animalType": "none", "camera": "static" }\\n];\\n\\nCreate 4 to 12 scenes whose durations add up to exactly ' + duration + ' seconds. Captions must be 12 words or fewer. Allowed characters: stickman, human_man, human_woman, boy, robot, goat. Allowed actions: idle, talking, walking, pointing, thinking, surprised, happy, sad, angry, waving, sitting, running, fall. Allowed expressions: neutral, happy, sad, angry, surprised, thinking. Allowed animalType values: none, dog, cat, horse, cow, sheep, goat, lion, elephant, monkey, bird, duck, rabbit, snake, fish. Use none for non-animal scenes. Allowed camera values: static, zoom_in, zoom_out, shake. Allowed props include car, bus, danfo_bus, keke, okada, bicycle, truck, airplane, boat and train, plus ordinary story props. Do not use unsupported values. ' + common + '\\nIf you cannot attach a .js file, show the complete code as text.';
     } else if (selectedTool.kind === 'lines') {
       prompt = 'You are a short-form video script writer for StickGen Studio.\\nTool: ' + selectedTool.title + '. Idea: ' + idea + '.\\nMood: ' + mood + '. Audience: ' + audience + '. Format: ' + format + '.\\nWrite 6 to 10 short screens, 4 to 10 words per screen. The first line must hook the viewer; the final line must leave a memorable thought or call to action.\\nReturn ONLY the lines, one screen per line. Do not number them, add markdown or include an explanation. ' + common;
     } else if (selectedTool.kind === 'html') {
@@ -299,13 +329,14 @@
       text:['TEXT & MOTION','Text video','Create animated text or short-form reels.'],
       code:['CODE WORKSPACE','Code to video','Preview a self-contained HTML animation.'],
       effects:['MOTION LIBRARY','Effects','Explore the interaction demos.'],
-      settings:['PROJECT CONTROLS','Settings','Choose format and tune the scene renderer.']
+      settings:['PROJECT CONTROLS','Settings','Choose format and tune the scene renderer.'],
+      objects:['OBJECT WORKSHOP','Objects','Add, edit, position, layer and animate reusable scene objects.']
     };
     const info = titles[panel] || titles.scenes;
     $('sg-panel-kicker').textContent = info[0];
     $('sg-panel-title').textContent = info[1];
     $('sg-panel-hint').textContent = info[2];
-    const legacy = { scenes:['play'], audio:['play'], script:['play'], characters:['cast'], text:['kinetic','text'], code:['code'], effects:['effects'], settings:['help'] };
+    const legacy = { scenes:['play'], audio:['play'], script:['play'], characters:['cast'], text:['kinetic','text'], code:['code'], effects:['effects'], settings:['help'], objects:[] };
     ['play','cast','kinetic','text','code','effects','help'].forEach(id => {
       const section = $(id);
       if (section) section.classList.toggle('on', (legacy[panel] || []).includes(id));

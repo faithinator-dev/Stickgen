@@ -3,7 +3,9 @@
 const ACTIONS=['stand','sit','walk','run','talk','laugh','point','nod','shake head','clap','think','surprised','angry','wave','type','write','sleep'];
 const cv=$('ccv'),g=cv.getContext('2d'),COL=['#1d4ed8','#c2255c','#2b9348','#f59e0b','#7c3aed','#0d9488','#ef4444','#64748b','#be185d','#15803d'];
 let P={chars:[],clips:[],len:12,podcast:false},sel=new Set(),T=0,playing=false,last=0,drag=null,hits=[],rec=null,D=null,uid=1,handle=null;
-const make=(o={})=>{const n=P.chars.length;return{id:uid++,name:'Person '+(n+1),color:COL[n%10],skin:'#8d5524',hair:'#141010',clothes:COL[n%10],height:1,x:20+n*13%70,y:0,scale:1,dir:1,z:0,hidden:false,locked:false,...o}};
+const make=(o={})=>{const n=P.chars.length;return{id:uid++,name:'Person '+(n+1),color:COL[n%10],skin:'#8d5524',hair:'#141010',clothes:COL[n%10],height:1,x:20+n*13%70,y:0,scale:1,dir:1,z:0,hidden:false,locked:false,rigPose:{torso:0,head:0,leftArm:0,rightArm:0,leftElbow:0,rightElbow:0,legSpread:0},...o}};
+const presetById=Object.fromEntries((window.StickGenCharacterCatalog||[]).map(p=>[p.id,p]));
+const makePreset=id=>{const p=presetById[id];if(!p)return make();return make({name:p.name,color:p.clothes,skin:p.skin,hair:p.hair,clothes:p.clothes,height:p.height,bodyType:p.bodyType,hairStyle:p.hairStyle,outfitStyle:p.outfitStyle,accessory:p.accessory,accent:p.accent,role:p.role,presetId:p.id})};
 const crowdSpot=(i)=>({x:4+(i*37%100)*.92+(i%3),row:i%4});
 const persist=()=>{try{localStorage.setItem('stickgen-cast',JSON.stringify(P))}catch(e){}};
 const clip=(c,t)=>[...P.clips].reverse().find(k=>k.c===c.id&&t>=k.start&&t<k.end);
@@ -28,6 +30,7 @@ function pose(c,t,i){
   if(a==='write'){q.R=[.6,.05,1.3+Math.sin(t*12)*.12];q.L=[.4,.1,1.2];q.nod=.3}
   if(a==='sleep'){q.sit=true;q.nod=.55+Math.sin(t*1.5)*.04;q.blink=true;q.L=q.R=[.3,.1,.6]}
   if(a==='walk'||a==='run'){const s=a==='run'?11:6;q.walk=Math.sin(t*s)*(a==='run'?.9:.5);q.sit=false;q.L=[-q.walk,.1,.4];q.R=[q.walk,.1,.4]}
+  const rp=c.rigPose||{};const keys=[...(c.rigKeys||[])].sort((a,b)=>a.time-b.time);let animated={...rp};if(keys.length){let before=keys[0],after=keys[keys.length-1];for(let j=0;j<keys.length;j++){if(keys[j].time<=t)before=keys[j];if(keys[j].time>=t){after=keys[j];break}}const span=after.time-before.time,u=span>0?Math.max(0,Math.min(1,(t-before.time)/span)):0;for(const key of Object.keys(before.values||{})){const av=Number(before.values[key])||0,bv=Number(after.values?.[key]??av);animated[key]=av+(bv-av)*u}}q.torsoLean=Number(animated.torso)||0;q.headTilt=Number(animated.head)||0;q.legSpread=Number(animated.legSpread)||0;q.faceExpression=c.faceExpression||'neutral';q.handPose=c.handPose||'open';q.L=[q.L[0],q.L[1]+(Number(animated.leftArm)||0)*Math.PI/180,q.L[2]+(Number(animated.leftElbow)||0)*Math.PI/180];q.R=[q.R[0],q.R[1]+(Number(animated.rightArm)||0)*Math.PI/180,q.R[2]+(Number(animated.rightElbow)||0)*Math.PI/180];q.torsoLean*=Math.PI/180;q.headTilt*=Math.PI/180;q.legSpread*=Math.PI/180;if(q.faceExpression==='happy'){q.smile=1;q.mouth=Math.max(q.mouth,.12)}else if(q.faceExpression==='sad'){q.smile=0;q.nod+=.08}else if(q.faceExpression==='angry'){q.angry=true;q.smile=0}else if(q.faceExpression==='surprised'){q.mouth=Math.max(q.mouth,.8)}
   return q;
 }
 function camera(){ /* wide, then close-up on whoever talks */
@@ -41,16 +44,16 @@ const dt=(x,y,r,f)=>{g.fillStyle=f;g.beginPath();g.arc(x,y,r,0,7);g.fill()};
 function puppet(c,q,H){
   const unit=H/720*c.scale,h=c.height;g.save();g.translate(c.x/100*cv.width,H*.78-c.y/100*H);g.scale(unit*c.dir,unit);
   const hip=q.sit?-80:-140*h,neck=hip-110*h,head=neck-42-q.y*60;g.translate(0,-q.y*60);g.lineCap='round';g.lineWidth=18;
-  g.strokeStyle='#2f3b52';
+  g.rotate(q.torsoLean||0);g.strokeStyle='#2f3b52';
   for(const i of [-1,1]){if(q.sit)ln(i*8,hip,55+i*8,hip,55+i*8,0);else ln(i*14,hip,i*22+i*q.walk*60,q.y*60)}
   g.lineWidth=52;g.strokeStyle=c.clothes;ln(0,neck+28,0,hip-10);
   for(const [arm,i] of [[q.L,-1],[q.R,1]]){ /* forward and out both lift the arm */
     const a1=i*arm[1]+arm[0],ex=Math.sin(a1)*55,ey=Math.cos(a1)*55,a2=a1+arm[2]*(arm[0]>.3?1:i*.3),sx=i*24,sy=neck+18;
-    g.lineWidth=15;g.strokeStyle=c.clothes;ln(sx,sy,sx+ex,sy+ey);g.strokeStyle=c.skin;g.lineWidth=12;ln(sx+ex,sy+ey,sx+ex+Math.sin(a2)*52,sy+ey+Math.cos(a2)*52)}
-  g.translate(q.turn*14,head);g.rotate(q.nod);
-  dt(0,0,38,q.angry?'#c1443c':c.skin);g.fillStyle=c.hair;g.beginPath();g.arc(0,-6,39,Math.PI,0);g.fill();
+    g.lineWidth=15;g.strokeStyle=c.clothes;ln(sx,sy,sx+ex,sy+ey);g.strokeStyle=c.skin;g.lineWidth=12;const wx=sx+ex+Math.sin(a2)*52,wy=sy+ey+Math.cos(a2)*52;ln(sx+ex,sy+ey,wx,wy);if(c.handPose==='fist')dt(wx,wy,9,c.skin);else{const spread=c.handPose==='point'?0:1;for(let f=0;f<(c.handPose==='point'?1:4);f++){const off=(f-1.5)*5*spread;ln(wx,wy,wx+off,wy+18+Math.abs(off)*.25)}}}
+  g.translate(q.turn*14,head);g.rotate(q.nod+(q.headTilt||0));
+  dt(0,0,38,q.angry?'#c1443c':c.skin);g.fillStyle=c.hair;g.beginPath();if(c.hairStyle==='afro'){g.arc(0,-14,45,0,Math.PI*2)}else if(c.hairStyle==='long'||c.hairStyle==='braids'){g.arc(0,-6,39,Math.PI,0);g.rect(-38,-8,12,55);g.rect(26,-8,12,55)}else if(c.hairStyle==='mohawk'){g.roundRect(-9,-48,18,38,7)}else if(c.hairStyle==='covered'){g.arc(0,-6,42,Math.PI,0);g.lineTo(38,10);g.lineTo(-38,10)}else{g.arc(0,-6,c.hairStyle==='curly'?43:39,Math.PI,0)}g.fill();if(c.accessory==='cap'||c.accessory==='helmet'||c.accessory==='crown'){g.fillStyle=c.accessory==='helmet'?'#b9c6d5':c.accessory==='crown'?'#e5b83f':c.clothes;g.beginPath();g.arc(0,-9,42,Math.PI,0);g.lineTo(42,-5);g.lineTo(-42,-5);g.fill()}if(c.accessory==='glasses'){g.strokeStyle='#202938';g.lineWidth=4;g.strokeRect(-25,-8,20,15);g.strokeRect(5,-8,20,15);ln(-5,0,5,0)}if(c.accessory==='beard'){g.fillStyle=c.hair;g.beginPath();g.moveTo(-19,17);g.quadraticCurveTo(0,48,19,17);g.lineTo(12,5);g.lineTo(-12,5);g.fill()}
   for(const x of [-13,13]){if(q.blink)rc(x-5,-2,10,3,'#111');else{dt(x,-2,6,'#fff');dt(x+2,-2,3,'#111')}}
-  g.fillStyle=g.strokeStyle='#4a1010';g.lineWidth=4;g.beginPath();
+  g.strokeStyle=q.angry?'#4a1010':'#4b3028';g.lineWidth=5;for(const ex of [-13,13]){g.beginPath();if(q.faceExpression==='sad'){g.moveTo(ex-8,-17);g.lineTo(ex+7,-12)}else if(q.faceExpression==='angry'||q.angry){g.moveTo(ex-8,-13);g.lineTo(ex+7,-18)}else{g.moveTo(ex-7,-17);g.lineTo(ex+7,-17)}g.stroke()}g.fillStyle=g.strokeStyle='#4a1010';g.lineWidth=4;g.beginPath();
   if(q.mouth>.05){g.ellipse(0,18,10,3+q.mouth*10,0,0,7);g.fill()}else{g.arc(0,q.smile?10:22,q.smile?13:8,q.smile?.4:.2,q.smile?2.74:2.94,false);g.stroke()}
   if(P.podcast){g.strokeStyle='#222';g.lineWidth=8;g.beginPath();g.arc(0,0,44,Math.PI,0);g.stroke();dt(-42,4,12,'#222');dt(42,4,12,'#222')}
   g.restore();
@@ -100,16 +103,16 @@ function setup(){
 }
 function body(c){
   const G=new THREE.Group(),h=c.height,hips=joint(G,0,2*h),torso=joint(hips,0,0);
-  cap(.42,1.5,c.clothes,0,.72,0,torso).scale.z=.7;const head=joint(torso,0,1.5);cap(.13,.4,c.skin,0,.08,0,head);
-  const skull=ball(.48,c.skin,0,.55,0,head);const hair=mesh(new THREE.SphereGeometry(.51,24,12,0,Math.PI*2,0,Math.PI*.45),c.hair,0,.57,-.03,head);hair.rotation.x=-.3;
+  const body=cap(c.bodyType==='broad'?.5:c.bodyType==='slim'?.34:c.bodyType==='curvy'?.46:.42,1.5,c.clothes,0,.72,0,torso);body.scale.z=.7;if(c.outfitStyle==='coat'||c.outfitStyle==='robe'||c.outfitStyle==='armor'){cap(.48,1.2,c.accent||c.clothes,0,.7,.015,torso).scale.z=.72}if(c.outfitStyle==='hoodie'){ball(.2,c.clothes,0,1.32,.28,torso)}if(c.outfitStyle==='scrubs'||c.outfitStyle==='uniform'){mesh(new THREE.BoxGeometry(.18,.24,.04),c.accent||0xffffff,.22,.9,.36,torso)}const head=joint(torso,0,1.5);cap(.13,.4,c.skin,0,.08,0,head);
+  const skull=ball(.48,c.skin,0,.55,0,head);const hair=mesh(new THREE.SphereGeometry(c.hairStyle==='afro'?.57:.51,24,12,0,Math.PI*2,0,c.hairStyle==='mohawk'?Math.PI*.22:Math.PI*.45),c.hair,0,.57,-.03,head);hair.rotation.x=-.3;if(c.hairStyle==='long'||c.hairStyle==='braids'){for(const x of [-.36,.36])cap(.09,.72,c.hair, x,.05,-.02,head)}if(['cap','helmet','crown'].includes(c.accessory)){cap(.54,.18,c.accessory==='helmet'?'#b9c6d5':c.accessory==='crown'?'#e5b83f':c.clothes,0,.91,0,head)}if(c.accessory==='glasses'){for(const x of [-.17,.17]){const ring=mesh(new THREE.TorusGeometry(.12,.025,8,18),0x202938,x,.38,.44,head)} }if(c.accessory==='headset'){mesh(new THREE.TorusGeometry(.56,.05,8,24,Math.PI),0x222222,0,.55,0,head)}
   const eyes=[-.16,.16].map(x=>{const e=joint(head,x,.62);ball(.08,0xffffff,0,0,.42,e);ball(.042,0x111111,0,0,.49,e);return e});
-  const mouth=ball(.08,0x4a1010,0,.33,.45,head),lip=mesh(new THREE.TorusGeometry(.12,.025,8,16,Math.PI),0x4a1010,0,.37,.46,head);lip.rotation.z=Math.PI;
+  const mouth=ball(.08,0x4a1010,0,.33,.45,head),lip=mesh(new THREE.TorusGeometry(.12,.025,8,16,Math.PI),0x4a1010,0,.37,.46,head);lip.rotation.z=Math.PI;const brows=[-1,1].map(side=>{const b=mesh(new THREE.BoxGeometry(.2,.045,.04),0x302018,side*.16,.72,.43,head);return b});
   const phones=new THREE.Group();head.add(phones);mesh(new THREE.TorusGeometry(.56,.05,8,24,Math.PI),0x222222,0,.55,0,phones);for(const x of [-.54,.54])ball(.17,0x222222,x,.55,0,phones);
-  const arms=[-1,1].map(k=>{const s=joint(torso,k*.55,1.25);cap(.15,.8,c.clothes,0,-.4,0,s);const e=joint(s,0,-.8);cap(.12,.8,c.skin,0,-.4,0,e);ball(.16,c.skin,0,-.85,0,e);return{s,e,k}});
+  const arms=[-1,1].map(k=>{const s=joint(torso,k*.55,1.25);cap(.15,.8,c.clothes,0,-.4,0,s);const e=joint(s,0,-.8);cap(.12,.8,c.skin,0,-.4,0,e);ball(.16,c.skin,0,-.85,0,e);const fingers=new THREE.Group();e.add(fingers);for(let n=0;n<4;n++){const x=(n-1.5)*.075;cap(.025,.2,c.skin,x,-1.02,0,fingers).rotation.z=(n-1.5)*-.12}cap(.03,.16,c.skin,k*.18,-.91,.03,fingers).rotation.z=k*.55;return{s,e,k,fingers}});
   const legs=[-1,1].map(k=>{const hp=joint(hips,k*.23,0);cap(.2,h,0x2f3b52,0,-h/2,0,hp);const kn=joint(hp,0,-h);cap(.17,h,0x2f3b52,0,-h/2,0,kn);ball(.22,0x1b1b1b,0,-h,.14,kn).scale.set(.9,.5,1.5);return{hp,kn}});
-  G.u={hips,head,skull,eyes,mouth,lip,phones,arms,legs};return G;
+  G.u={hips,head,skull,eyes,mouth,lip,brows,phones,arms,legs};return G;
 }
-const key=c=>[c.skin,c.hair,c.clothes,c.height].join();
+const key=c=>[c.skin,c.hair,c.clothes,c.height,c.bodyType,c.hairStyle,c.outfitStyle,c.accessory,c.accent].join();
 function draw3d(t){
   D=D||setup();const W=cv.width,H=cv.height,cam=camera(),{r,scene,rigs}=D;
   scene.background=new THREE.Color(P.podcast?0x2b1d1c:0xbde0fe);D.room.visible=P.podcast;D.floor.material.color.set(P.podcast?0x3a2a25:0x8d99ae);
@@ -120,10 +123,10 @@ function draw3d(t){
     if(!rigs.has(c.id)){const G=body(c);scene.add(G);rigs.set(c.id,{G,k:key(c)})}
     const {G}=rigs.get(c.id),u=G.u,q=pose(c,t,c.id),[x,y,z]=pos(c);G.visible=!c.hidden;
     G.position.set(x,y+q.y-(q.sit?(2*c.height-1.1)*c.scale:0),z);G.scale.setScalar(c.scale);G.rotation.y=c.dir*(q.walk?1.3:P.podcast?1:.25);
-    u.head.rotation.set(q.nod,q.turn,0);
-    u.arms.forEach(m=>{const a=m.k<0?q.L:q.R;m.s.rotation.set(-a[0],0,m.k*a[1]);m.e.rotation.x=-a[2]});
-    u.legs.forEach((m,i)=>{m.hp.rotation.x=q.sit?-1.55:(i?-1:1)*q.walk;m.kn.rotation.x=q.sit?1.55:Math.abs(q.walk)*.6});
-    u.eyes.forEach(e=>e.scale.y=q.blink?.1:1);u.mouth.visible=q.mouth>.05||!q.smile;u.mouth.scale.set(1.4,.3+q.mouth*1.3,.4);u.lip.visible=!u.mouth.visible;
+    G.rotation.z=q.torsoLean||0;u.head.rotation.set(q.nod+(q.headTilt||0),q.turn,0);
+    u.arms.forEach(m=>{const a=m.k<0?q.L:q.R;m.s.rotation.set(-a[0],0,m.k*a[1]);m.e.rotation.x=-a[2];m.fingers.visible=q.handPose!=='fist';m.fingers.scale.setScalar(q.handPose==='point'?.82:1)});u.brows.forEach(b=>{b.rotation.z=q.faceExpression==='sad'?.2:q.faceExpression==='angry'?.35:0});
+    u.legs.forEach((m,i)=>{m.hp.rotation.x=q.sit?-1.55:(i?-1:1)*q.walk;m.hp.rotation.z=(i?1:-1)*(q.legSpread||0)*.45;m.kn.rotation.x=q.sit?1.55:Math.abs(q.walk)*.6});
+    u.eyes.forEach(e=>e.scale.y=q.blink?.1:1);u.mouth.visible=q.mouth>.05||!q.smile;u.mouth.scale.set(1.4,.3+q.mouth*1.3,.4);u.lip.visible=!u.mouth.visible;if(q.faceExpression==='happy')u.lip.visible=true;
     u.skull.material.color.set(q.angry?'#c1443c':c.skin);u.phones.visible=P.podcast;
   }
   const o=D.dummy,n=P.crowd||0;D.heads.count=D.torsos.count=n;
@@ -164,7 +167,7 @@ function frame(now){
 const chosen=()=>P.chars.filter(c=>sel.has(c.id));
 function ui(){
   $('clist').replaceChildren(...P.chars.map(c=>{const b=document.createElement('button');b.textContent=(c.hidden?'🙈 ':'')+(c.locked?'🔒 ':'')+c.name;b.style.cssText=`background:${c.color};color:#fff;outline:${sel.has(c.id)?'3px solid #ffd23f':'none'}`;b.onclick=()=>{sel=new Set([c.id]);ui()};return b}));
-  const c=chosen()[0];$('cprop').hidden=!c;if(c)for(const e of $('cprop').querySelectorAll('[data-k]'))e.value=c[e.dataset.k];
+  const c=chosen()[0];syncRigEditor();$('cprop').hidden=!c;if(c)for(const e of $('cprop').querySelectorAll('[data-k]'))e.value=c[e.dataset.k];const ps=$('cpreset');if(ps&&ps.value&&!presetById[ps.value])ps.value='';
   $('ctracks').replaceChildren(...P.chars.map(c=>{const row=document.createElement('div');row.className='trk';row.innerHTML='<b></b><div></div>';row.firstChild.textContent=c.name;
     for(const k of P.clips.filter(k=>k.c===c.id)){const i=document.createElement('i');i.textContent=k.action;i.style.cssText=`left:${k.start/P.len*100}%;width:${(k.end-k.start)/P.len*100}%;background:${c.color}`;
       i.onclick=()=>{sel=new Set([c.id]);$('cact').value=k.action;$('cfrom').value=k.start;$('cto').value=k.end;$('ctext').value=k.text||'';T=k.start;P.clips.splice(P.clips.indexOf(k),1);$('cmsg').textContent='Clip opened. Change it and tap Add clip, or leave it deleted.';ui()};row.lastChild.appendChild(i)}
@@ -174,8 +177,7 @@ function ui(){
 function addClip(c,action,start,end,text){
   if(text&&action==='talk')end=Math.max(end,+(start+text.length/14+.3).toFixed(1));
   P.clips=P.clips.filter(k=>k.c!==c.id||k.end<=start||k.start>=end);P.clips.push({c:c.id,action,start,end,text});P.len=Math.max(P.len,Math.ceil(end));
-}
-function need(n){while(P.chars.length<n&&P.chars.length<10)P.chars.push(make())}
+}function need(n){while(P.chars.length<n&&P.chars.length<10)P.chars.push(make())}
 function formation(name){
   const count={Row:Math.max(3,P.chars.length),'Podcast 2':2,'Interview 3':3,'Family 4':4,Classroom:7}[name]||Math.max(3,P.chars.length);need(count);P.podcast=name==='Podcast 2';
   P.chars.forEach((c,i)=>{c.hidden=i>=count;if(i>=count)return;Object.assign(c,{y:0,z:0,dir:1,scale:1});
@@ -198,9 +200,14 @@ function podcast(){
 /* ---------- buttons ---------- */
 const on=(id,f)=>$(id).onclick=()=>{if(rec&&id!=='crec')return;f();ui()};
 for(const a of ACTIONS)$('cact').add(new Option(a));
+const presetSearch=$('csearch'),presetCategory=$('ccategory'),presetSelect=$('cpreset'),presetStatus=$('clibrary-status');
+const presetRows=window.StickGenCharacterCatalog||[];
+[...new Set(presetRows.map(p=>p.category))].forEach(v=>presetCategory.add(new Option(v,v)));
+function renderCharacterPresets(){const q=presetSearch.value.trim().toLowerCase(),cat=presetCategory.value,rows=presetRows.filter(p=>(!cat||p.category===cat)&&(!q||(p.name+' '+p.category+' '+p.role+' '+p.outfitStyle+' '+p.accessory).toLowerCase().includes(q)));const current=presetSelect.value;presetSelect.replaceChildren(new Option('Choose a character preset…',''));const groups=new Map();rows.forEach(p=>{if(!groups.has(p.category)){const og=document.createElement('optgroup');og.label=p.category;groups.set(p.category,og);presetSelect.appendChild(og)}groups.get(p.category).appendChild(new Option(p.name,p.id))});if(rows.some(p=>p.id===current))presetSelect.value=current;presetStatus.textContent=rows.length+' character presets found · '+P.chars.length+'/10 characters in the current scene.'}
+presetSearch.addEventListener('input',renderCharacterPresets);presetCategory.addEventListener('change',renderCharacterPresets);renderCharacterPresets();$('caddpreset').onclick=()=>{if(rec)return;const c=makePreset(presetSelect.value);if(!presetSelect.value){$('cmsg').textContent='Choose a character preset first.';return}if(P.chars.length>=10){$('cmsg').textContent='This scene supports up to 10 characters. Remove one or start another scene.';return}P.chars.push(c);sel=new Set([c.id]);ui();$('cmsg').textContent=c.name+' added. Edit appearance and choose an action on the timeline.'};
 on('cadd',()=>{if(P.chars.length<10){const c=make();P.chars.push(c);sel=new Set([c.id])}else $('cmsg').textContent='10 characters is the limit.'});
 on('cpod',podcast);on('call',()=>sel=new Set(P.chars.map(c=>c.id)));
-on('cdup',()=>chosen().forEach(c=>{if(P.chars.length<10)P.chars.push({...c,id:uid++,name:c.name+' copy',x:Math.min(95,c.x+10)})}));
+on('cdup',()=>chosen().forEach(c=>{if(P.chars.length<10)P.chars.push({...c,rigPose:{...(c.rigPose||{})},rigKeys:(c.rigKeys||[]).map(k=>({...k,values:{...k.values}})),id:uid++,name:c.name+' copy',x:Math.min(95,c.x+10)})}));
 on('cdel',()=>{P.chars=P.chars.filter(c=>!sel.has(c.id));P.clips=P.clips.filter(k=>!sel.has(k.c))});
 on('chide',()=>chosen().forEach(c=>c.hidden=!c.hidden));on('clock',()=>chosen().forEach(c=>c.locked=!c.locked));
 on('cflip',()=>chosen().forEach(c=>{if(!c.locked)c.dir*=-1}));on('cfront',()=>chosen().forEach(c=>c.z=Math.min(3,c.z+1)));on('cback',()=>chosen().forEach(c=>c.z=Math.max(-3,c.z-1)));
@@ -208,6 +215,19 @@ on('cclip',()=>chosen().forEach(c=>{const a=Math.max(0,+$('cfrom').value||0),b=M
 document.querySelectorAll('[data-all]').forEach(b=>b.onclick=()=>{if(rec)return;P.chars.forEach(c=>addClip(c,b.dataset.all,+T.toFixed(1),+(T+3).toFixed(1),''));P.crowdAct=b.dataset.all;P.crowdEnd=T+3;initSound();ac.resume();playing=true;ui()});
 $('cform').onchange=()=>{if(rec)return;if($('cform').value)formation($('cform').value);$('cform').value='';ui()};
 for(const e of $('cprop').querySelectorAll('[data-k]'))e.onchange=()=>{const k=e.dataset.k;chosen().forEach(c=>{if(!c.locked)c[k]=['height','scale'].includes(k)?+e.value:e.value});ui()};
+const rigInputs=[...document.querySelectorAll('[data-rig]')];
+function syncRigEditor(){const c=chosen()[0],rp=c?.rigPose||{};rigInputs.forEach(e=>{const v=Number(rp[e.dataset.rig])||0;e.value=v;const o=document.querySelector('[data-rig-value="'+e.dataset.rig+'"]');if(o)o.textContent=v+'°';e.disabled=!c||!!c.locked})}
+const face=$('cface'),hand=$('chand');if(face){face.value=c?.faceExpression||'neutral';face.disabled=!c||!!c.locked}if(hand){hand.value=c?.handPose||'open';hand.disabled=!c||!!c.locked}
+const keyStatus=$('crig-key-status');if(keyStatus)keyStatus.textContent=c?(c.rigKeys||[]).length+' joint keyframes · '+(c.rigKeys||[]).filter(k=>Math.abs(k.time-T)<.05).length+' at playhead':'Select a character to edit its rig.';
+
+rigInputs.forEach(e=>e.addEventListener('input',()=>{const c=chosen()[0];if(!c||c.locked)return;c.rigPose=c.rigPose||{};c.rigPose[e.dataset.rig]=+e.value;const o=document.querySelector('[data-rig-value="'+e.dataset.rig+'"]');if(o)o.textContent=e.value+'°';persist()}));
+$('crig-reset').onclick=()=>{chosen().forEach(c=>{c.rigPose={torso:0,head:0,leftArm:0,rightArm:0,leftElbow:0,rightElbow:0,legSpread:0}});syncRigEditor();persist()};
+$('cface').onchange=()=>{chosen().forEach(c=>{if(!c.locked)c.faceExpression=$('cface').value});persist()};
+$('chand').onchange=()=>{chosen().forEach(c=>{if(!c.locked)c.handPose=$('chand').value});persist()};
+$('crig-key').onclick=()=>{chosen().forEach(c=>{if(c.locked)return;c.rigKeys=c.rigKeys||[];const values={...(c.rigPose||{})};const old=c.rigKeys.findIndex(k=>Math.abs(k.time-T)<.05);const key={time:+T.toFixed(2),values};if(old>=0)c.rigKeys[old]=key;else c.rigKeys.push(key);c.rigKeys.sort((a,b)=>a.time-b.time)});syncRigEditor();persist()};
+$('crig-unkey').onclick=()=>{chosen().forEach(c=>{c.rigKeys=(c.rigKeys||[]).filter(k=>Math.abs(k.time-T)>=.05)});syncRigEditor();persist()};
+
+
 $('crowd').oninput=()=>{P.crowd=+$('crowd').value;$('ccount').textContent=P.crowd;quality=1;persist()};
 $('clen').onchange=()=>{P.len=Math.max(2,+$('clen').value||12);ui()};
 $('chead').oninput=()=>{T=+$('chead').value;playing=false};
