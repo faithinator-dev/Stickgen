@@ -8,7 +8,7 @@
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <meta property="og:title" content="StickGen — Creative Animation Studio">
 <meta property="og:description" content="A simple creative workspace for animated stories and videos.">
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Oswald:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -20,7 +20,7 @@
 <label class="sw">Captions<input type="checkbox" id="capt" checked></label><label class="sw">Loop video<input type="checkbox" id="loop"></label><label class="sw">Black theme<input type="checkbox" id="ink"></label>
 <button id="srt">Download captions (SRT)</button><button id="thumb">Save thumbnail (PNG)</button><button id="wipe">Hold to clear project</button>
 </div>
-<nav><button data-tab="home" class="on">Home</button><button data-tab="create">Create</button><button data-tab="play">Player</button><button data-tab="code">Code</button><button data-tab="cast">Cast</button><button data-tab="help">Help</button><button data-tab="effects">Effects Lab</button></nav>
+<nav><button data-tab="home" class="on">Home</button><button data-tab="create">Create</button><button data-tab="play">Player</button><button data-tab="code">Code</button><button data-tab="cast">Cast</button><button data-tab="kinetic">Text Video</button><button data-tab="text">Quick Text</button><button data-tab="help">Help</button><button data-tab="effects">Effects Lab</button></nav>
 <section id="home" class="on"><h2>What do you want to make?</h2><div id="grid"></div></section>
 <section id="text"><h2 id="th">Text video</h2><label>One line per screen<textarea id="tt" rows="6" placeholder="Big news!&#10;We are open today"></textarea></label><label>Colour<select id="tc"><option value="0">Sunset</option><option value="1">Ocean</option><option value="2">Forest</option><option value="3">Night</option></select></label><label>Shape<select id="ts"><option>9:16</option><option>16:9</option></select></label><button id="tgo">Make text video</button></section>
 <section id="create">
