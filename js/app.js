@@ -1086,3 +1086,17 @@ $('rec').onclick=async()=>{
  recorder=r;r.start(500);$('rec').textContent='Stop & Save Video';$('info').textContent='Recording… Keep this tab open until you stop and save.';
 };
 $('ink').dispatchEvent(new Event('change'));
+
+
+/* Public bridge for the redesigned workshop shell. */
+window.StickGenSetAudio = function(nextAudio){
+  if(!nextAudio)return;
+  if(audio&&audio!==nextAudio){try{audio.pause()}catch(e){}}
+  audio=nextAudio;
+  $('msg').textContent='Audio track loaded. Press Play to preview it with your scenes.';
+  info();
+};
+window.StickGenGetTime = ()=>time;
+window.StickGenGetDuration = ()=>total();
+window.StickGenHasScenes = ()=>scenes.length>0;
+window.StickGenLoadScenes = source=>load(source);
