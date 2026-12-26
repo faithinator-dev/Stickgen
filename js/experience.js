@@ -105,6 +105,8 @@
     move('heart', headerActions); move('more', headerActions); move('menu', headerActions);
     move('create', $('sg-create-slot'));
     move('play', $('sg-panel-scenes'));
+    const linesImporter = node('div', {class:'sg-lines-import'}, '<div><b>AI text result</b><p>For Text-to-Video and quote tools, paste the lines returned by your AI assistant here.</p></div><label for="sg-lines-reply">Paste text, one screen per line<textarea id="sg-lines-reply" rows="5" placeholder="Your first line appears here.&#10;Your next line appears here."></textarea></label><button class="sg-primary" id="sg-lines-convert" type="button">Turn lines into scenes <span>→</span></button><p class="sg-inline-status" id="sg-lines-status" role="status">Each line becomes one editable scene.</p>');
+    $('sg-panel-scenes').prepend(linesImporter);
     move('cast', $('sg-panel-characters'));
     move('kinetic', $('sg-panel-text'));
     move('text', $('sg-panel-text'));
@@ -126,12 +128,13 @@
 
     const settingsPanel = $('sg-panel-settings');
     settingsPanel.appendChild(node('div', {class:'sg-settings-intro'}, '<b>Project settings</b><p>Adjust the video format, rendering mode and scene defaults.</p>'));
-    ['shape','three','tryprop','tryact','place','split','pos'].forEach(id => {
+    const realismDetails = $('split') && $('split').closest('details');
+    if (realismDetails) settingsPanel.appendChild(realismDetails);
+    ['shape','three','tryprop','tryact','place'].forEach(id => {
       const el = $(id); if (!el) return;
       const wrapper = el.closest('label') || el.closest('details') || el.parentElement;
       if (wrapper && !settingsPanel.contains(wrapper)) settingsPanel.appendChild(wrapper);
     });
-    if ($('fxs') && !settingsPanel.contains($('fxs'))) settingsPanel.appendChild($('fxs'));
     const help = $('help'); if (help) settingsPanel.appendChild(help);
 
     ['pp','pause','restart','prev','next','rec'].forEach(id => {
@@ -151,6 +154,7 @@
         $('sg-empty-preview').hidden = hasScenes;
       });
       previewObserver.observe(sceneList, {childList:true});
+      $('sg-empty-preview').hidden = sceneList.children.length > 0;
     }
     renderSelectedTool(selectedTool);
     selectPanel('scenes');
@@ -182,6 +186,7 @@
     $('idea').addEventListener('input', () => { $('out').value = ''; $('sg-open-workshop').disabled = true; });
     $('sg-open-workshop').addEventListener('click', openWorkshop);
     $('sg-script-load').addEventListener('click', createScenesFromScript);
+    $('sg-lines-convert').addEventListener('click', importPlainTextScenes);
 
     $('voice').addEventListener('change', event => {
       const file = event.target.files && event.target.files[0];
@@ -239,6 +244,8 @@
     $('sg-picked-name').textContent = tool.title;
     $('sg-workshop-title').textContent = tool.title + ' Workshop';
     $('sg-panel-title').textContent = 'Scenes';
+    const linesImporter = document.querySelector('.sg-lines-import');
+    if (linesImporter) linesImporter.hidden = tool.kind !== 'lines';
   }
 
   function generateToolPrompt() {
@@ -300,6 +307,15 @@
     });
   }
 
+  function importPlainTextScenes() {
+    const lines = $('sg-lines-reply').value.split(/\\r?\\n/).map(line => line.trim()).filter(Boolean);
+    if (!lines.length) { $('sg-lines-status').textContent = 'Paste at least one line from your AI assistant.'; $('sg-lines-reply').focus(); return; }
+    const rows = lines.map(caption => ({duration:3,caption,character:'stickman',action:'idle',expression:'neutral',background:'black',prop:'none',camera:'static',textOnly:true,style:0}));
+    $('paste').value = JSON.stringify(rows, null, 2);
+    $('load').click();
+    $('sg-lines-status').textContent = lines.length + ' lines converted into editable scenes.';
+  }
+
   function createScenesFromScript() {
     const lines = $('sg-script-text').value.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
     if (!lines.length) { $('sg-script-status').textContent = 'Write at least one line first.'; $('sg-script-text').focus(); return; }
@@ -308,8 +324,8 @@
     const rows = lines.map(caption => ({duration:duration,caption:caption,character:'stickman',action:'talking',expression:mood,background:'white',prop:'none',camera:'static'}));
     $('paste').value = JSON.stringify(rows, null, 2);
     selectPanel('scenes');
-    $('msg').textContent = 'Script converted to scenes. Tap Load Scenes to preview and edit them.';
-    $('paste').focus();
+    $('load').click();
+    $('msg').textContent = 'Your script is now loaded as editable scenes.';
   }
 
   async function toggleFullscreen() {
