@@ -137,6 +137,8 @@
     });
     const help = $('help'); if (help) settingsPanel.appendChild(help);
 
+    if ($('prev')) $('prev').textContent = 'Prev';
+    if ($('next')) $('next').textContent = 'Next';
     ['pp','pause','restart','prev','next','rec'].forEach(id => {
       const el = $(id); if (el) { el.classList.add('sg-transport-control'); el.setAttribute('type','button'); }
     });
@@ -230,10 +232,13 @@
     $('out').value = '';
     $('prompt-status').textContent = 'Review the idea and generate a prompt for your AI assistant.';
     $('sg-open-workshop').disabled = true;
+    $('three').checked = tool.id === '3d';
     if (tool.id === '3d') { $('char').value = 'stickman'; $('style').value = 'Slow and Calm'; }
     else if (tool.id === 'cast') { $('char').value = 'human_man'; $('mood').value = 'Serious'; }
     else if (tool.id === 'textvideo' || tool.id === 'quick') { $('format').value = '9:16'; $('dur').value = '30'; }
     else if (tool.id === '2d') { $('char').value = 'stickman'; $('style').value = 'Fast-paced'; }
+    $('shape').value = $('format').value;
+    if (window.StickGenSetOrientation) window.StickGenSetOrientation($('format').value === '9:16');
     showPage('prompt');
   }
 
@@ -348,6 +353,7 @@
       const opt = [...shape.options].find(item => item.textContent.trim().startsWith(portrait ? '9:16' : '16:9'));
       if (opt) shape.value = opt.value;
     }
+    if (window.StickGenSetOrientation) window.StickGenSetOrientation(portrait);
   }
 
   function installPlayerBridge() {
