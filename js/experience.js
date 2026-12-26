@@ -308,7 +308,7 @@
   }
 
   function importPlainTextScenes() {
-    const lines = $('sg-lines-reply').value.split(/\\r?\\n/).map(line => line.trim()).filter(Boolean);
+    const lines = $('sg-lines-reply').value.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
     if (!lines.length) { $('sg-lines-status').textContent = 'Paste at least one line from your AI assistant.'; $('sg-lines-reply').focus(); return; }
     const rows = lines.map(caption => ({duration:3,caption,character:'stickman',action:'idle',expression:'neutral',background:'black',prop:'none',camera:'static',textOnly:true,style:0}));
     $('paste').value = JSON.stringify(rows, null, 2);
