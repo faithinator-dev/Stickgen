@@ -84,7 +84,7 @@
       </section>
       <section class="sg-page" id="sg-workshop" aria-label="Video editing workshop">
         <div class="sg-workshop-head"><button class="sg-back" id="sg-workshop-back" type="button">← <span>Prompt</span></button><div><span class="sg-kicker">STEP 03 / EDITING WORKSHOP</span><h1 id="sg-workshop-title">Video workshop</h1></div><div class="sg-workshop-actions"><span class="sg-save-state"><i></i> Local project</span><button class="sg-icon-btn" id="sg-workshop-home" type="button" aria-label="Back to tools">⌂</button></div></div>
-        <div class="sg-editor-sticky"><div class="sg-preview-dock"><div class="sg-preview-heading"><span><i></i> LIVE PREVIEW</span><span id="sg-preview-format">16:9 · LANDSCAPE</span></div>
+        <div class="sg-editor-sticky"><div class="sg-preview-dock" id="sg-preview-dock"><div class="sg-preview-heading"><span><i></i> LIVE PREVIEW</span><span id="sg-preview-format">16:9 · LANDSCAPE</span></div>
           <div class="sg-preview-frame" id="sg-preview-frame"><div class="sg-empty-preview" id="sg-empty-preview"><span>▶</span><b>Your video preview</b><small>Load your AI scenes to see your animation here.</small></div></div>
           <div class="sg-transport"><div class="sg-transport-left" id="sg-transport-left"></div><div class="sg-transport-right" id="sg-transport-right"><button id="sg-skip-back" type="button" aria-label="Back five seconds">−5s</button><button id="sg-skip-forward" type="button" aria-label="Forward five seconds">+5s</button><button id="sg-fullscreen" type="button" aria-label="Full screen preview">⛶</button><button id="sg-orientation" type="button" aria-label="Toggle video orientation">▯</button></div></div>
           <div class="sg-preview-progress" id="sg-progress-slot"></div></div>
