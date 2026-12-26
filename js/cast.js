@@ -207,7 +207,7 @@ function renderCharacterPresets(){const q=presetSearch.value.trim().toLowerCase(
 presetSearch.addEventListener('input',renderCharacterPresets);presetCategory.addEventListener('change',renderCharacterPresets);renderCharacterPresets();$('caddpreset').onclick=()=>{if(rec)return;const c=makePreset(presetSelect.value);if(!presetSelect.value){$('cmsg').textContent='Choose a character preset first.';return}if(P.chars.length>=10){$('cmsg').textContent='This scene supports up to 10 characters. Remove one or start another scene.';return}P.chars.push(c);sel=new Set([c.id]);ui();$('cmsg').textContent=c.name+' added. Edit appearance and choose an action on the timeline.'};
 on('cadd',()=>{if(P.chars.length<10){const c=make();P.chars.push(c);sel=new Set([c.id])}else $('cmsg').textContent='10 characters is the limit.'});
 on('cpod',podcast);on('call',()=>sel=new Set(P.chars.map(c=>c.id)));
-on('cdup',()=>chosen().forEach(c=>{if(P.chars.length<10)P.chars.push({...c,id:uid++,name:c.name+' copy',x:Math.min(95,c.x+10)})}));
+on('cdup',()=>chosen().forEach(c=>{if(P.chars.length<10)P.chars.push({...c,rigPose:{...(c.rigPose||{})},id:uid++,name:c.name+' copy',x:Math.min(95,c.x+10)})}));
 on('cdel',()=>{P.chars=P.chars.filter(c=>!sel.has(c.id));P.clips=P.clips.filter(k=>!sel.has(k.c))});
 on('chide',()=>chosen().forEach(c=>c.hidden=!c.hidden));on('clock',()=>chosen().forEach(c=>c.locked=!c.locked));
 on('cflip',()=>chosen().forEach(c=>{if(!c.locked)c.dir*=-1}));on('cfront',()=>chosen().forEach(c=>c.z=Math.min(3,c.z+1)));on('cback',()=>chosen().forEach(c=>c.z=Math.max(-3,c.z-1)));
