@@ -384,3 +384,23 @@ main.sg-legacy-source{display:none!important}
  .sg-transport button#rec:before{font-size:.75rem}
 }
 @media(prefers-reduced-motion:reduce){.sg-page.sg-page-active{animation:none}.sg-feature-card{transition:none}}
+
+
+/* Proper branded startup overlay and text-result import controls */
+.over{position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;opacity:1;visibility:visible;transition:opacity .42s ease,visibility .42s ease}
+.over.gone{opacity:0;visibility:hidden;pointer-events:none}
+#splash .lot{width:72px;height:72px;border-radius:23px;background:url('assets/stickgen-mark.svg') center/contain no-repeat;filter:drop-shadow(0 0 24px #c9f36a55);animation:sgSplashPulse 1.4s ease-in-out infinite}
+#splash h1{margin:3px 0 0;font:700 1.8rem 'Space Grotesk',sans-serif;letter-spacing:-.06em}
+#splash h1:after{content:'MAKE IT MOVE';display:block;margin-top:8px;color:#96a5b9;font:700 .58rem 'DM Sans',sans-serif;letter-spacing:.2em}
+@keyframes sgSplashPulse{50%{transform:translateY(-5px) scale(1.04);filter:drop-shadow(0 0 32px #c9f36a88)}}
+.sg-lines-import{margin:0 0 16px;padding:15px;border:1px solid #c9f36a35;border-radius:13px;background:linear-gradient(130deg,#c9f36a0e,#ffffff04)}
+.sg-lines-import[hidden]{display:none!important}
+.sg-lines-import>div b{font:700 .88rem 'Space Grotesk',sans-serif}
+.sg-lines-import>div p{margin:4px 0 0;color:var(--muted);font-size:.72rem}
+.sg-lines-import label{margin-top:10px}
+.sg-lines-import textarea{min-height:115px}
+.sg-lines-import .sg-primary{margin-top:9px}
+.sg-lines-import .sg-inline-status{margin:8px 0 0}
+.sg-transport button#pause{background:#27364b;color:#dce4ef}
+.sg-transport button#restart{background:#27364b;color:#dce4ef}
+@media(prefers-reduced-motion:reduce){#splash .lot{animation:none}}
