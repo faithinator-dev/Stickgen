@@ -65,7 +65,7 @@ function draw(t){
   }
   g.fillStyle=ink;g.textAlign='center';g.font=font(34);g.fillText($('khandle').value,W/2,H-60);
 }
-function stop(){playing=false;if(audio)audio.pause();if(rec)rec.stop()}
+function stop(){playing=false;if(audio)audio.pause();if(rec&&rec.state!=='inactive')rec.stop()}
 function start(){if(!build())return false;initSound();ac.resume();T=0;popped=-1;playing=true;last=performance.now();if(audio){audio.currentTime=0;audio.play()}return true}
 function frame(now){
   requestAnimationFrame(frame);if(!$('kinetic').classList.contains('on'))return;
@@ -92,11 +92,10 @@ $('krec').onclick=async()=>{
   if(rec){stop();return}
   if(!window.MediaRecorder||!cv.captureStream){$('kmsg').textContent='This browser cannot record.';return}
   if(!start())return;const stream=cv.captureStream(30);
-  if(audio){if(!node){node=ac.createMediaElementSource(audio);node.connect(ac.destination);node.connect(mix)}}
-  stream.addTrack(mix.stream.getAudioTracks()[0]);
-  const type=['video/mp4','video/webm'].find(m=>MediaRecorder.isTypeSupported(m)),chunks=[],r=new MediaRecorder(stream,{mimeType:type,videoBitsPerSecond:5000000});
-  r.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
-  r.onstop=()=>{rec=null;$('krec').textContent='Record video';keep(new Blob(chunks,{type}),'stickgen-text.'+(type.includes('mp4')?'mp4':'webm'))};
+  let audioTrack=null;try{if(audio){if(!node){node=ac.createMediaElementSource(audio);node.connect(ac.destination);node.connect(mix)}audioTrack=mix?.stream?.getAudioTracks?.()[0]||null}}catch(e){$('kmsg').textContent='Recording video without audio: audio output is unavailable.'}if(audioTrack)stream.addTrack(audioTrack);
+  const type=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm','video/mp4'].find(m=>MediaRecorder.isTypeSupported(m));if(!type){stop();stream.getTracks().forEach(t=>t.stop());$('kmsg').textContent='Recording is not supported by this browser. Try Chrome or Firefox.';return}
+  const chunks=[],r=new MediaRecorder(stream,{mimeType:type,videoBitsPerSecond:5000000});r.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};r.onerror=()=>{$('kmsg').textContent='The browser could not finish recording. Try a shorter clip.'};
+  r.onstop=()=>{rec=null;stream.getTracks().forEach(t=>t.stop());$('krec').textContent='Record video';if(chunks.length)keep(new Blob(chunks,{type}),'stickgen-text.'+(type.includes('mp4')?'mp4':'webm'));else $('kmsg').textContent='No video data was recorded.'};
   rec=r;r.start(500);$('krec').textContent='Stop and save';
 };
 for(const id of ['ktext','kth','kspd','kman','khandle'])$(id).addEventListener('input',()=>{if(!playing&&$('ktext').value.trim()&&build())T=len-.7});

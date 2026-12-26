@@ -224,13 +224,13 @@ cv.onpointerup=cv.onpointercancel=()=>{if(drag){drag=null;ui()}};
 $('csave').onclick=()=>save(new Blob([JSON.stringify(P)],{type:'application/json'}),'stickgen-cast.json');
 function load(o){if(!Array.isArray(o.chars)||!Array.isArray(o.clips))throw Error('bad');P=o;P.chars=P.chars.slice(0,10);uid=Math.max(0,...P.chars.map(c=>c.id))+1;sel=new Set();T=0}
 $('copen').onchange=async e=>{try{load(JSON.parse(await e.target.files[0].text()));ui()}catch(x){$('cmsg').textContent='That is not a cast project file.'}e.target.value=''};
-$('crec').onclick=()=>{
+$('crec').onclick=async()=>{
   if(rec){rec.stop();return}
   if(!window.MediaRecorder||!cv.captureStream){$('cmsg').textContent='This browser cannot record.';return}
-  initSound();ac.resume();T=0;const stream=cv.captureStream(30);stream.addTrack(mix.stream.getAudioTracks()[0]);
-  const type=['video/mp4','video/webm'].find(m=>MediaRecorder.isTypeSupported(m)),chunks=[],r=new MediaRecorder(stream,{mimeType:type,videoBitsPerSecond:5000000});
-  r.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
-  r.onstop=()=>{rec=null;playing=false;$('crec').textContent='Record video';keep(new Blob(chunks,{type}),'stickgen-cast.'+(type.includes('mp4')?'mp4':'webm'))};
+  const stream=cv.captureStream(30);let audioTrack=null;try{initSound();if(ac&&ac.state==='suspended')await ac.resume();audioTrack=mix?.stream?.getAudioTracks?.()[0]||null}catch(e){$('cmsg').textContent='Recording video without audio: audio output is unavailable.'}if(audioTrack)stream.addTrack(audioTrack);
+  const type=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm','video/mp4'].find(m=>MediaRecorder.isTypeSupported(m));if(!type){stream.getTracks().forEach(t=>t.stop());$('cmsg').textContent='Recording is not supported by this browser. Try Chrome or Firefox.';return}
+  const chunks=[],r=new MediaRecorder(stream,{mimeType:type,videoBitsPerSecond:5000000});r.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};r.onerror=()=>{$('cmsg').textContent='The browser could not finish recording. Try a shorter clip.'};
+  r.onstop=()=>{rec=null;playing=false;stream.getTracks().forEach(t=>t.stop());$('crec').textContent='Record video';if(chunks.length)keep(new Blob(chunks,{type}),'stickgen-cast.'+(type.includes('mp4')?'mp4':'webm'));else $('cmsg').textContent='No video data was recorded.'};
   rec=r;r.start(500);playing=true;$('crec').textContent='Stop and save';
 };
 try{const o=JSON.parse(localStorage.getItem('stickgen-cast'));if(o&&o.chars.length)load(o);else podcast()}catch(e){podcast()}
