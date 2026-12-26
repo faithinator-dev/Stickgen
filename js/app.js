@@ -396,7 +396,7 @@ function parse(src){
 /* SOUNDS: made in the browser, no files. Edit notes here. */
 let mix=null,master=null,beat=-1,lastScene=-1;
 function initSound(){
-  ac=ac||new AudioContext();
+  const AudioContextClass=window.AudioContext||window.webkitAudioContext;if(!AudioContextClass)return;ac=ac||new AudioContextClass();
   if(!mix){mix=ac.createMediaStreamDestination();master=ac.createGain();master.connect(ac.destination);master.connect(mix)}
 }
 function tone(f,len,vol=.12,type='sine',end=f,wait=0){
@@ -1176,7 +1176,7 @@ function renderPlayerFrame(){
   if($('place')&&$('place').value)renderScene.background=$('place').value;
   if($('tryprop')&&$('tryprop').value)renderScene.prop=$('tryprop').value;
   let used3d=false;
-  if($('three')&&$('three').checked&&window.THREE){
+  if(!scene.textOnly&&$('three')&&$('three').checked&&window.THREE){
     try{used3d=draw3d(renderScene,localTime,progress,W,H)!==false}catch(error){console.warn('3D preview fell back to 2D:',error);$('three').checked=false}
   }
   if(!used3d)drawPlayer2d(ctx,renderScene,localTime,progress,W,H);
