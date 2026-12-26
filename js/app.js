@@ -1043,7 +1043,8 @@ categories.forEach(([symbol,name,type,data])=>{
   if(recorder)return;
   if(type==='2d'||type==='3d'){if(!scenes.length||scenes[0].textOnly)$('demo').click();openPlayer(name,type==='3d')}
   else if(type==='text')openText(name,data);
-  else if(type==='kin')showTab('kinetic');\n  else if(type==='effects')showTab('effects');
+  else if(type==='kin')showTab('kinetic');
+  else if(type==='effects')showTab('effects');
   else if(type==='idea'){$('idea').value=data;$('out').value='';showTab('create')}
   else showTab(type);
  });
@@ -1067,7 +1068,7 @@ $('copy').onclick=async()=>{
  catch(e){$('out').focus();$('out').select();const ok=document.execCommand('copy');$('prompt-status').textContent=ok?'Prompt copied.':'Select the prompt and copy it manually.'}
 };
 $('tgo').onclick=()=>{
- const lines=$('tt').value.split('\\n').map(x=>x.trim()).filter(Boolean);
+ const lines=$('tt').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
  if(!lines.length){alert('Type your text first.');return}
  $('shape').value=$('ts').value;
  use(lines.map(caption=>({caption,action:'idle',expression:'happy',background:'black',prop:'none',duration:3,textOnly:true,style:+$('tc').value})));
