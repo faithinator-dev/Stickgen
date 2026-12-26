@@ -47,6 +47,7 @@ case 'house':path([[-43,-2],[0,-39],[43,-2]],'#b86b59');ctx.fillStyle=c;ctx.fill
 case 'crate':ctx.fillStyle=c;ctx.fillRect(-30,-30,60,60);ctx.strokeStyle=ink;ctx.lineWidth=3;ctx.strokeRect(-30,-30,60,60);line([[-30,-30],[30,30]],ink,3);line([[30,-30],[-30,30]],ink,3);break;
 case 'sign':ctx.fillStyle=c;ctx.fillRect(-40,-28,80,48);line([[0,20],[0,48]],ink,5);break;
 case 'lamp':line([[0,0],[0,40]],ink,5);path([[-20,0],[-12,-25],[12,-25],[20,0]],c);break;
+default:if(o.catalogId)drawCatalogProp(o,PROP_BY_ID[o.catalogId]);break;
 }
 if(o.id===selected){ctx.setLineDash([5,4]);ctx.strokeStyle='#56b4ff';ctx.lineWidth=2;ctx.strokeRect(-62,-58,124,116);ctx.setLineDash([])}ctx.restore();}
 function draw(){if(!ctx)return;ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#f3f6fa';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.strokeStyle='#e1e7ef';ctx.lineWidth=1;for(let x=0;x<canvas.width;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,canvas.height);ctx.stroke()}for(let y=0;y<canvas.height;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(canvas.width,y);ctx.stroke()}objects.slice().sort((a,b)=>a.layer-b.layer).forEach(drawObject);ctx.fillStyle='#607080';ctx.font='12px sans-serif';ctx.fillText('OBJECT STAGE · drag to position',12,18);}
