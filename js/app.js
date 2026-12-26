@@ -1043,7 +1043,7 @@ categories.forEach(([symbol,name,type,data])=>{
   if(recorder)return;
   if(type==='2d'||type==='3d'){if(!scenes.length||scenes[0].textOnly)$('demo').click();openPlayer(name,type==='3d')}
   else if(type==='text')openText(name,data);
-  else if(type==='kin')showTab('kinetic');
+  else if(type==='kin')showTab('kinetic');\n  else if(type==='effects')showTab('effects');
   else if(type==='idea'){$('idea').value=data;$('out').value='';showTab('create')}
   else showTab(type);
  });
@@ -1055,9 +1055,17 @@ $('more').onclick=e=>{e.stopPropagation();$('menu').classList.toggle('open')};
 document.addEventListener('click',e=>{if(!$('menu').contains(e.target)&&e.target!==$('more'))$('menu').classList.remove('open')});
 $('ink').onchange=()=>document.body.classList.toggle('ink',$('ink').checked);
 $('spark').onclick=()=>{$('idea').value=['A goat that wants to be a tailor','Why NEPA takes light during football','A boy learns to save money','Lagos traffic on Monday morning'][Math.random()*4|0];$('out').value=''};
-$('gen').onclick=()=>{if(typeof makePrompt==='function')makePrompt()};
-$('dl').onclick=()=>{const t=$('out').value;if(t)save(new Blob([t],{type:'text/plain'}),'stickgen-prompt.txt')};
-$('copy').onclick=()=>navigator.clipboard?.writeText($('out').value);
+$('gen').onclick=()=>{
+ const t=makePrompt();
+ if(t){$('prompt-status').textContent='Prompt generated. Copy it or download the TXT file, then paste it into Gemini.';$('out').scrollIntoView({behavior:'smooth',block:'nearest'});$('out').focus()}
+ else $('prompt-status').textContent='Add your video idea before generating a prompt.';
+};
+$('dl').onclick=()=>{const t=$('out').value.trim()||makePrompt();if(t){save(new Blob([t],{type:'text/plain;charset=utf-8'}),'stickgen-prompt.txt');$('prompt-status').textContent='Your prompt file is ready.'}};
+$('copy').onclick=async()=>{
+ const t=$('out').value.trim()||makePrompt();if(!t)return;
+ try{await navigator.clipboard.writeText(t);$('prompt-status').textContent='Prompt copied. Paste it into Gemini.'}
+ catch(e){$('out').focus();$('out').select();const ok=document.execCommand('copy');$('prompt-status').textContent=ok?'Prompt copied.':'Select the prompt and copy it manually.'}
+};
 $('tgo').onclick=()=>{
  const lines=$('tt').value.split('\\n').map(x=>x.trim()).filter(Boolean);
  if(!lines.length){alert('Type your text first.');return}
