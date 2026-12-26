@@ -4,6 +4,8 @@ const ACTIONS=['stand','sit','walk','run','talk','laugh','point','nod','shake he
 const cv=$('ccv'),g=cv.getContext('2d'),COL=['#1d4ed8','#c2255c','#2b9348','#f59e0b','#7c3aed','#0d9488','#ef4444','#64748b','#be185d','#15803d'];
 let P={chars:[],clips:[],len:12,podcast:false},sel=new Set(),T=0,playing=false,last=0,drag=null,hits=[],rec=null,D=null,uid=1,handle=null;
 const make=(o={})=>{const n=P.chars.length;return{id:uid++,name:'Person '+(n+1),color:COL[n%10],skin:'#8d5524',hair:'#141010',clothes:COL[n%10],height:1,x:20+n*13%70,y:0,scale:1,dir:1,z:0,hidden:false,locked:false,...o}};
+const presetById=Object.fromEntries((window.StickGenCharacterCatalog||[]).map(p=>[p.id,p]));
+const makePreset=id=>{const p=presetById[id];if(!p)return make();return make({name:p.name,color:p.clothes,skin:p.skin,hair:p.hair,clothes:p.clothes,height:p.height,bodyType:p.bodyType,hairStyle:p.hairStyle,outfitStyle:p.outfitStyle,accessory:p.accessory,accent:p.accent,role:p.role,presetId:p.id})};
 const crowdSpot=(i)=>({x:4+(i*37%100)*.92+(i%3),row:i%4});
 const persist=()=>{try{localStorage.setItem('stickgen-cast',JSON.stringify(P))}catch(e){}};
 const clip=(c,t)=>[...P.clips].reverse().find(k=>k.c===c.id&&t>=k.start&&t<k.end);
@@ -48,7 +50,7 @@ function puppet(c,q,H){
     const a1=i*arm[1]+arm[0],ex=Math.sin(a1)*55,ey=Math.cos(a1)*55,a2=a1+arm[2]*(arm[0]>.3?1:i*.3),sx=i*24,sy=neck+18;
     g.lineWidth=15;g.strokeStyle=c.clothes;ln(sx,sy,sx+ex,sy+ey);g.strokeStyle=c.skin;g.lineWidth=12;ln(sx+ex,sy+ey,sx+ex+Math.sin(a2)*52,sy+ey+Math.cos(a2)*52)}
   g.translate(q.turn*14,head);g.rotate(q.nod);
-  dt(0,0,38,q.angry?'#c1443c':c.skin);g.fillStyle=c.hair;g.beginPath();g.arc(0,-6,39,Math.PI,0);g.fill();
+  dt(0,0,38,q.angry?'#c1443c':c.skin);g.fillStyle=c.hair;g.beginPath();if(c.hairStyle==='afro'){g.arc(0,-14,45,0,Math.PI*2)}else if(c.hairStyle==='long'||c.hairStyle==='braids'){g.arc(0,-6,39,Math.PI,0);g.rect(-38,-8,12,55);g.rect(26,-8,12,55)}else if(c.hairStyle==='mohawk'){g.roundRect(-9,-48,18,38,7)}else if(c.hairStyle==='covered'){g.arc(0,-6,42,Math.PI,0);g.lineTo(38,10);g.lineTo(-38,10)}else{g.arc(0,-6,c.hairStyle==='curly'?43:39,Math.PI,0)}g.fill();if(c.accessory==='cap'||c.accessory==='helmet'||c.accessory==='crown'){g.fillStyle=c.accessory==='helmet'?'#b9c6d5':c.accessory==='crown'?'#e5b83f':c.clothes;g.beginPath();g.arc(0,-9,42,Math.PI,0);g.lineTo(42,-5);g.lineTo(-42,-5);g.fill()}if(c.accessory==='glasses'){g.strokeStyle='#202938';g.lineWidth=4;g.strokeRect(-25,-8,20,15);g.strokeRect(5,-8,20,15);ln(-5,0,5,0)}if(c.accessory==='beard'){g.fillStyle=c.hair;g.beginPath();g.moveTo(-19,17);g.quadraticCurveTo(0,48,19,17);g.lineTo(12,5);g.lineTo(-12,5);g.fill()}
   for(const x of [-13,13]){if(q.blink)rc(x-5,-2,10,3,'#111');else{dt(x,-2,6,'#fff');dt(x+2,-2,3,'#111')}}
   g.fillStyle=g.strokeStyle='#4a1010';g.lineWidth=4;g.beginPath();
   if(q.mouth>.05){g.ellipse(0,18,10,3+q.mouth*10,0,0,7);g.fill()}else{g.arc(0,q.smile?10:22,q.smile?13:8,q.smile?.4:.2,q.smile?2.74:2.94,false);g.stroke()}
@@ -100,8 +102,8 @@ function setup(){
 }
 function body(c){
   const G=new THREE.Group(),h=c.height,hips=joint(G,0,2*h),torso=joint(hips,0,0);
-  cap(.42,1.5,c.clothes,0,.72,0,torso).scale.z=.7;const head=joint(torso,0,1.5);cap(.13,.4,c.skin,0,.08,0,head);
-  const skull=ball(.48,c.skin,0,.55,0,head);const hair=mesh(new THREE.SphereGeometry(.51,24,12,0,Math.PI*2,0,Math.PI*.45),c.hair,0,.57,-.03,head);hair.rotation.x=-.3;
+  const body=cap(c.bodyType==='broad'?.5:c.bodyType==='slim'?.34:c.bodyType==='curvy'?.46:.42,1.5,c.clothes,0,.72,0,torso);body.scale.z=.7;if(c.outfitStyle==='coat'||c.outfitStyle==='robe'||c.outfitStyle==='armor'){cap(.48,1.2,c.accent||c.clothes,0,.7,.015,torso).scale.z=.72}if(c.outfitStyle==='hoodie'){ball(.2,c.clothes,0,1.32,.28,torso)}if(c.outfitStyle==='scrubs'||c.outfitStyle==='uniform'){mesh(new THREE.BoxGeometry(.18,.24,.04),c.accent||0xffffff,.22,.9,.36,torso)}const head=joint(torso,0,1.5);cap(.13,.4,c.skin,0,.08,0,head);
+  const skull=ball(.48,c.skin,0,.55,0,head);const hair=mesh(new THREE.SphereGeometry(c.hairStyle==='afro'?.57:.51,24,12,0,Math.PI*2,0,c.hairStyle==='mohawk'?Math.PI*.22:Math.PI*.45),c.hair,0,.57,-.03,head);hair.rotation.x=-.3;if(c.hairStyle==='long'||c.hairStyle==='braids'){for(const x of [-.36,.36])cap(.09,.72,c.hair, x,.05,-.02,head)}if(['cap','helmet','crown'].includes(c.accessory)){cap(.54,.18,c.accessory==='helmet'?'#b9c6d5':c.accessory==='crown'?'#e5b83f':c.clothes,0,.91,0,head)}if(c.accessory==='glasses'){for(const x of [-.17,.17]){const ring=mesh(new THREE.TorusGeometry(.12,.025,8,18),0x202938,x,.38,.44,head)} }if(c.accessory==='headset'){mesh(new THREE.TorusGeometry(.56,.05,8,24,Math.PI),0x222222,0,.55,0,head)}
   const eyes=[-.16,.16].map(x=>{const e=joint(head,x,.62);ball(.08,0xffffff,0,0,.42,e);ball(.042,0x111111,0,0,.49,e);return e});
   const mouth=ball(.08,0x4a1010,0,.33,.45,head),lip=mesh(new THREE.TorusGeometry(.12,.025,8,16,Math.PI),0x4a1010,0,.37,.46,head);lip.rotation.z=Math.PI;
   const phones=new THREE.Group();head.add(phones);mesh(new THREE.TorusGeometry(.56,.05,8,24,Math.PI),0x222222,0,.55,0,phones);for(const x of [-.54,.54])ball(.17,0x222222,x,.55,0,phones);
@@ -109,7 +111,7 @@ function body(c){
   const legs=[-1,1].map(k=>{const hp=joint(hips,k*.23,0);cap(.2,h,0x2f3b52,0,-h/2,0,hp);const kn=joint(hp,0,-h);cap(.17,h,0x2f3b52,0,-h/2,0,kn);ball(.22,0x1b1b1b,0,-h,.14,kn).scale.set(.9,.5,1.5);return{hp,kn}});
   G.u={hips,head,skull,eyes,mouth,lip,phones,arms,legs};return G;
 }
-const key=c=>[c.skin,c.hair,c.clothes,c.height].join();
+const key=c=>[c.skin,c.hair,c.clothes,c.height,c.bodyType,c.hairStyle,c.outfitStyle,c.accessory,c.accent].join();
 function draw3d(t){
   D=D||setup();const W=cv.width,H=cv.height,cam=camera(),{r,scene,rigs}=D;
   scene.background=new THREE.Color(P.podcast?0x2b1d1c:0xbde0fe);D.room.visible=P.podcast;D.floor.material.color.set(P.podcast?0x3a2a25:0x8d99ae);
@@ -164,7 +166,7 @@ function frame(now){
 const chosen=()=>P.chars.filter(c=>sel.has(c.id));
 function ui(){
   $('clist').replaceChildren(...P.chars.map(c=>{const b=document.createElement('button');b.textContent=(c.hidden?'🙈 ':'')+(c.locked?'🔒 ':'')+c.name;b.style.cssText=`background:${c.color};color:#fff;outline:${sel.has(c.id)?'3px solid #ffd23f':'none'}`;b.onclick=()=>{sel=new Set([c.id]);ui()};return b}));
-  const c=chosen()[0];$('cprop').hidden=!c;if(c)for(const e of $('cprop').querySelectorAll('[data-k]'))e.value=c[e.dataset.k];
+  const c=chosen()[0];$('cprop').hidden=!c;if(c)for(const e of $('cprop').querySelectorAll('[data-k]'))e.value=c[e.dataset.k];const ps=$('cpreset');if(ps&&ps.value&&!presetById[ps.value])ps.value='';
   $('ctracks').replaceChildren(...P.chars.map(c=>{const row=document.createElement('div');row.className='trk';row.innerHTML='<b></b><div></div>';row.firstChild.textContent=c.name;
     for(const k of P.clips.filter(k=>k.c===c.id)){const i=document.createElement('i');i.textContent=k.action;i.style.cssText=`left:${k.start/P.len*100}%;width:${(k.end-k.start)/P.len*100}%;background:${c.color}`;
       i.onclick=()=>{sel=new Set([c.id]);$('cact').value=k.action;$('cfrom').value=k.start;$('cto').value=k.end;$('ctext').value=k.text||'';T=k.start;P.clips.splice(P.clips.indexOf(k),1);$('cmsg').textContent='Clip opened. Change it and tap Add clip, or leave it deleted.';ui()};row.lastChild.appendChild(i)}
@@ -198,6 +200,11 @@ function podcast(){
 /* ---------- buttons ---------- */
 const on=(id,f)=>$(id).onclick=()=>{if(rec&&id!=='crec')return;f();ui()};
 for(const a of ACTIONS)$('cact').add(new Option(a));
+const presetSearch=$('csearch'),presetCategory=$('ccategory'),presetSelect=$('cpreset'),presetStatus=$('clibrary-status');
+const presetRows=window.StickGenCharacterCatalog||[];
+[...new Set(presetRows.map(p=>p.category))].forEach(v=>presetCategory.add(new Option(v,v)));
+function renderCharacterPresets(){const q=presetSearch.value.trim().toLowerCase(),cat=presetCategory.value,rows=presetRows.filter(p=>(!cat||p.category===cat)&&(!q||(p.name+' '+p.category+' '+p.role+' '+p.outfitStyle+' '+p.accessory).toLowerCase().includes(q)));const current=presetSelect.value;presetSelect.replaceChildren(new Option('Choose a character preset…',''));const groups=new Map();rows.forEach(p=>{if(!groups.has(p.category)){const og=document.createElement('optgroup');og.label=p.category;groups.set(p.category,og);presetSelect.appendChild(og)}groups.get(p.category).appendChild(new Option(p.name,p.id))});if(rows.some(p=>p.id===current))presetSelect.value=current;presetStatus.textContent=rows.length+' character presets found · '+P.chars.length+'/10 characters in the current scene.'}
+presetSearch.addEventListener('input',renderCharacterPresets);presetCategory.addEventListener('change',renderCharacterPresets);$('caddpreset').onclick=()=>{if(rec)return;const c=makePreset(presetSelect.value);if(!presetSelect.value){$('cmsg').textContent='Choose a character preset first.';return}if(P.chars.length>=10){$('cmsg').textContent='This scene supports up to 10 characters. Remove one or start another scene.';return}P.chars.push(c);sel=new Set([c.id]);ui();$('cmsg').textContent=c.name+' added. Edit appearance and choose an action on the timeline.'};
 on('cadd',()=>{if(P.chars.length<10){const c=make();P.chars.push(c);sel=new Set([c.id])}else $('cmsg').textContent='10 characters is the limit.'});
 on('cpod',podcast);on('call',()=>sel=new Set(P.chars.map(c=>c.id)));
 on('cdup',()=>chosen().forEach(c=>{if(P.chars.length<10)P.chars.push({...c,id:uid++,name:c.name+' copy',x:Math.min(95,c.x+10)})}));
