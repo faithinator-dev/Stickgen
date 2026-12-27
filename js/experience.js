@@ -1,20 +1,36 @@
 (() => {
   'use strict';
   const $ = (id) => document.getElementById(id);
+
   const toolList = [
-    { id:'story', icon:'✦', title:'AI Story Animation', desc:'Turn one idea into a complete animated story with scenes, characters and camera direction.', kind:'scenes', sample:'A shy boy finds a lost puppy and tries to return it home.' },
-    { id:'2d', icon:'✎', title:'2D Animation', desc:'Build expressive, scene-by-scene stickman stories and simple cartoons.', kind:'scenes', sample:'A funny short story about a student who forgot an important assignment.' },
-    { id:'3d', icon:'◇', title:'3D Stickman Studio', desc:'Create 3D characters, environments, props and cinematic camera movements.', kind:'scenes', sample:'A young explorer discovers a hidden village in the mountains.' },
-    { id:'textvideo', icon:'T', title:'Text to Video', desc:'Turn short lines into kinetic typography, quote reels and social videos.', kind:'lines', sample:'The best time to start is now.' },
-    { id:'code', icon:'⌘', title:'Text / Code to Video', desc:'Ask an AI to create an HTML animation, then preview it in the code workspace.', kind:'html', sample:'A glowing animated title reveal for a creative studio.' },
-    { id:'cast', icon:'◉', title:'Cast & Podcast', desc:'Direct multiple characters, stage conversations and build a podcast scene.', kind:'scenes', sample:'Two friends discuss how to stay consistent while learning to code.' },
-    { id:'quick', icon:'▤', title:'Quick Text & Quotes', desc:'Make clean text videos for announcements, quotes and short messages.', kind:'lines', sample:'Small steps. Real progress. Keep going.' },
-    { id:'business', icon:'↗', title:'Business & Education', desc:'Create short adverts, explainers, lessons and product stories.', kind:'scenes', sample:'A simple explainer showing how a small shop serves its customers.' },
-    { id:'greetings', icon:'✿', title:'Birthday & Greetings', desc:'Make personal celebration videos and warm greeting animations.', kind:'scenes', sample:'A joyful birthday greeting for a close friend.' },
-    { id:'effects', icon:'✧', title:'Effects Playground', desc:'Explore tactile interactions, motion effects and visual details for your projects.', kind:'effects', sample:'A polished interactive liquid button effect with spring motion.' }
+    { id:'story', label:'Story', title:'Story Animation', desc:'Turn a short idea into an animated sequence with characters, props, and camera framing.', kind:'scenes', sample:'A shy boy finds a lost puppy and tries to return it home.' },
+    { id:'2d', label:'2D', title:'2D Stickman Studio', desc:'Direct expressive, articulated stickman scenes with layered stages and smooth lip-sync.', kind:'scenes', sample:'A funny short story about a student who forgot an important assignment.' },
+    { id:'3d', label:'3D', title:'3D Stickman Studio', desc:'Stage characters in a real-time 3D WebGL scene with lighting, camera moves, and physics.', kind:'scenes', sample:'A young explorer discovers a hidden village in the mountains.' },
+    { id:'cast', label:'Cast', title:'Cast & Podcast', desc:'Pose up to 10 customized characters, add dialogue clips, and direct a multi-cam podcast.', kind:'scenes', sample:'Two friends discuss how to stay consistent while learning to code.' },
+    { id:'textvideo', label:'Text', title:'Text to Video', desc:'Animate bold kinetic headlines, quotes, explainers, and vertical reels from your lines.', kind:'lines', sample:'The best time to start is now.' },
+    { id:'code', label:'Code', title:'Code to Video', desc:'Write or import self-contained HTML animations and preview them in a sandboxed frame.', kind:'html', sample:'A sleek kinetic title reveal for a creative animation studio.' },
+    { id:'business', label:'Explain', title:'Explainers & Ads', desc:'Build clean product stories, lessons, and short promotional clips for any audience.', kind:'scenes', sample:'A simple explainer showing how a small shop serves its customers.' },
+    { id:'greetings', label:'Greet', title:'Greetings & Events', desc:'Create warm birthday messages, announcements, and playful celebration clips.', kind:'scenes', sample:'A joyful birthday greeting for a close friend.' },
+    { id:'effects', label:'Motion', title:'Effects Playground', desc:'Test tactile micro-interactions, springs, and motion cues before using them in a project.', kind:'effects', sample:'A tactile spring button effect with crisp hover feedback.' }
   ];
+
+  const iconSvg = {
+    story: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+    '2d': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5.5" r="2.5"/><path d="M12 8v6.5M8 11l4 1.5 4-1.5M9.5 21l2.5-6.5 2.5 6.5"/></svg>',
+    '3d': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>',
+    cast: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+    textvideo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>',
+    code: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
+    business: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>',
+    greetings: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><rect x="2" y="7" width="20" height="5" rx="1"/><path d="M12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>',
+    effects: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v4M3 5h4M19 17v4M17 19h4M14.5 4.5l-10 10L9.5 19.5l10-10-5-5z"/></svg>'
+  };
+
   let selectedTool = toolList[0];
   let shellReady = false;
+  let heroAction = 'wave';
+  let heroChar = 'stickman';
+  let heroBg = 'home';
 
   function node(tag, attrs, html) {
     const el = document.createElement(tag);
@@ -32,6 +48,53 @@
     return el;
   }
 
+  function startHeroShowcase() {
+    const canvas = $('sg-hero-canvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const t0 = performance.now();
+
+    function drawFrame(now) {
+      if (document.body.dataset.sgPage === 'landing') {
+        const R = window.StickGenRenderer;
+        const W = canvas.width, H = canvas.height;
+        const t = (now - t0) / 1000;
+        ctx.clearRect(0, 0, W, H);
+        if (R) {
+          const bg = R.drawStageBackground(ctx, heroBg, W, H, t, { traffic: heroBg === 'street' ? 'heavy' : 'none' });
+          if (heroAction === 'duo') {
+            R.drawCharacter(ctx, {
+              x: W * 0.34, y: bg.groundY, scale: 1.08, dir: 1,
+              kind: 'stickman', action: 'talking', expression: 'happy',
+              t, accent: '#f06438', showTie: true, darkMode: bg.isDark, prop: 'book', seed: 1
+            });
+            R.drawCharacter(ctx, {
+              x: W * 0.66, y: bg.groundY, scale: 1.05, dir: -1,
+              kind: 'human_woman', action: 'waving', expression: 'happy',
+              t: t + 0.5, clothes: '#355c7d', hairStyle: 'bob', darkMode: bg.isDark, seed: 2
+            });
+          } else {
+            const x = heroAction === 'walk' || heroAction === 'run'
+              ? W * (0.18 + ((t * (heroAction === 'run' ? 0.34 : 0.18)) % 0.64))
+              : W * 0.5;
+            R.drawCharacter(ctx, {
+              x, y: bg.groundY, scale: 1.24, dir: 1,
+              kind: heroChar,
+              action: heroAction === 'walk' ? 'walking' : heroAction === 'run' ? 'running' : heroAction,
+              expression: heroAction === 'happy' || heroAction === 'wave' ? 'happy' : heroAction === 'think' ? 'thinking' : 'neutral',
+              t, accent: '#f06438', showTie: heroChar === 'stickman',
+              darkMode: bg.isDark,
+              prop: heroAction === 'think' ? 'question_mark' : heroAction === 'talk' ? 'microphone' : 'none',
+              seed: 0
+            });
+          }
+        }
+      }
+      requestAnimationFrame(drawFrame);
+    }
+    requestAnimationFrame(drawFrame);
+  }
+
   function buildShell() {
     if (shellReady || !$('home') || !$('create') || !$('play')) return;
     shellReady = true;
@@ -39,69 +102,205 @@
     const shell = node('div', { id:'sg-app' }, `
       <header class="sg-topbar">
         <button class="sg-brand" id="sg-brand" type="button" aria-label="Go to StickGen home">
-          <img src="assets/stickgen-mark.svg" alt=""><span>StickGen<span class="sg-brand-dot">.</span></span>
+          <img src="assets/stickgen-mark.svg" alt="" width="30" height="30"><span>StickGen</span>
         </button>
-        <div class="sg-topbar-right"><span class="sg-status"><i></i> Creative studio</span><div id="sg-header-actions"></div></div>
+        <nav class="sg-topnav" aria-label="Primary">
+          <button type="button" data-nav="tools">Studios</button>
+          <button type="button" data-nav="prompt">Prompt</button>
+          <button type="button" data-nav="workshop">Workshop</button>
+          <button type="button" data-nav="cast">Cast</button>
+          <button type="button" data-nav="text">Text Video</button>
+        </nav>
+        <button class="sg-primary sg-top-cta" id="sg-top-start" type="button">Open Studio</button>
       </header>
-      <section class="sg-page sg-page-active" id="sg-landing" aria-label="StickGen landing page">
+
+      <section class="sg-page sg-page-active" id="sg-landing" aria-label="StickGen studio home">
         <div class="sg-hero">
           <div class="sg-hero-copy">
-            <span class="sg-kicker"><i></i> YOUR IDEAS, IN MOTION</span>
-            <h1>Make stories move.<br><em>Make ideas visible.</em></h1>
-            <p>Build animated stories, text videos and visual experiences with a simple AI-assisted workflow. Start with a prompt, then finish your video in one creative workspace.</p>
-            <div class="sg-hero-actions"><button class="sg-primary" id="sg-start">Start creating <span>↗</span></button><button class="sg-quiet" id="sg-explore">Explore the studio</button></div>
-            <div class="sg-proof"><span>01 <b>Choose a tool</b></span><span>02 <b>Generate a prompt</b></span><span>03 <b>Edit your video</b></span></div>
-          </div>
-          <div class="sg-hero-art" aria-label="Animated preview illustration">
-            <div class="sg-art-glow"></div><div class="sg-art-window">
-              <div class="sg-art-window-top"><span></span><span></span><span></span><small>STICKGEN / PREVIEW</small></div>
-              <div class="sg-art-canvas"><div class="sg-art-sun"></div><div class="sg-art-cloud sg-cloud-one"></div><div class="sg-art-cloud sg-cloud-two"></div><div class="sg-art-hill sg-hill-back"></div><div class="sg-art-hill sg-hill-front"></div><div class="sg-art-person"><i></i><b></b><span></span><em></em></div><div class="sg-art-caption">A NEW STORY<br><strong>BEGINS HERE.</strong></div><div class="sg-art-play">▶</div></div>
-              <div class="sg-art-timeline"><i></i><i></i><i></i><i></i><i></i><b></b></div>
+            <h1>Make stories move with expressive characters.</h1>
+            <p>Direct articulated 2D stickmen, stylized casts, 3D WebGL scenes, and kinetic text reels—all in one clean browser studio with instant export.</p>
+            <div class="sg-hero-actions">
+              <button class="sg-primary" id="sg-start" type="button">Start animating</button>
+              <button class="sg-quiet" id="sg-demo-jump" type="button">Load demo video</button>
             </div>
-            <div class="sg-float-card sg-float-prompt"><span>✦</span><div><b>Prompt ready</b><small>Scene direction generated</small></div></div>
-            <div class="sg-float-card sg-float-audio"><span>♫</span><div><b>Audio added</b><small>Voiceover synced</small></div></div>
+            <div class="sg-meta-line">
+              <span>9 creative studios</span><span aria-hidden="true">·</span>
+              <span>2D &amp; 3D rigs</span><span aria-hidden="true">·</span>
+              <span>Local browser export</span>
+            </div>
+          </div>
+
+          <div class="sg-hero-stage">
+            <div class="sg-stage-frame">
+              <canvas id="sg-hero-canvas" width="960" height="580" aria-label="Live animated stickman character preview"></canvas>
+            </div>
+            <div class="sg-stage-controls" role="group" aria-label="Preview actions">
+              <button type="button" class="active" data-hero-action="wave" data-hero-char="stickman" data-hero-bg="home">Wave</button>
+              <button type="button" data-hero-action="walk" data-hero-char="stickman" data-hero-bg="street">Walk</button>
+              <button type="button" data-hero-action="run" data-hero-char="boy" data-hero-bg="nature">Run</button>
+              <button type="button" data-hero-action="talk" data-hero-char="robot" data-hero-bg="office">Robot</button>
+              <button type="button" data-hero-action="duo" data-hero-char="stickman" data-hero-bg="school">Two-shot</button>
+            </div>
           </div>
         </div>
-        <div class="sg-section-head" id="sg-tools"><div><span class="sg-kicker">THE CREATIVE TOOLKIT</span><h2>One studio. Different ways to create.</h2><p>Pick what you want to make. Every tool starts with a prompt designed for that specific task.</p></div><span class="sg-count">8 CREATIVE STUDIOS</span></div>
+
+        <div class="sg-section-head" id="sg-tools">
+          <div>
+            <h2>Creative studios</h2>
+            <p>Pick a format to build a tailored prompt or jump straight into the editing workshop.</p>
+          </div>
+          <span class="sg-meta-count">9 workspaces</span>
+        </div>
         <div class="sg-feature-grid" id="sg-feature-grid"></div>
-        <div class="sg-how"><div class="sg-how-title"><span class="sg-kicker">A SIMPLE WORKFLOW</span><h2>From first idea to final frame.</h2><p>No complicated setup. Your prompt and editing tools stay connected in one place.</p></div><div class="sg-steps">
-          <article><b>01</b><span>✦</span><h3>Choose your format</h3><p>Pick animation, text video, code, podcast or another creative tool.</p></article>
-          <article><b>02</b><span>⌘</span><h3>Generate your AI prompt</h3><p>Get instructions tailored for Gemini or another AI assistant.</p></article>
-          <article><b>03</b><span>▤</span><h3>Build in the workshop</h3><p>Bring back the result, add sound, edit scenes and preview your video.</p></article>
-        </div></div>
-        <div class="sg-final-cta"><div><span class="sg-kicker">READY WHEN YOU ARE</span><h2>Your next idea deserves a video.</h2><p>Choose a tool and start creating in the StickGen workshop.</p></div><button class="sg-primary" id="sg-bottom-start">Try StickGen <span>↗</span></button></div>
-        <footer class="sg-footer"><span>© StickGen Studio</span><span>Make it move.</span></footer>
+
+        <div class="sg-how">
+          <div class="sg-how-title">
+            <h2>From rough idea to exported clip</h2>
+            <p>Your script, scenes, cast, and canvas stay connected in one straightforward workflow.</p>
+          </div>
+          <div class="sg-steps">
+            <article><span>01</span><h3>Choose a studio</h3><p>Pick 2D stickman, 3D scene, multi-character cast, kinetic text, or HTML animation.</p></article>
+            <article><span>02</span><h3>Draft or generate</h3><p>Use the prompt builder for AI scripts, or write line-by-line captions directly inside the workshop.</p></article>
+            <article><span>03</span><h3>Direct and export</h3><p>Preview in real time, add a voiceover track, fine-tune poses, and record straight to video.</p></article>
+          </div>
+        </div>
+
+        <div class="sg-final-cta">
+          <div>
+            <h2>Ready to animate your first scene?</h2>
+            <p>Open the workshop with a ready-made demo cast you can edit right away.</p>
+          </div>
+          <button class="sg-primary" id="sg-bottom-start" type="button">Open Workshop</button>
+        </div>
+
+        <footer class="sg-footer">
+          <span>StickGen Studio</span>
+          <span>Browser-based 2D &amp; 3D animation</span>
+        </footer>
       </section>
+
       <section class="sg-page" id="sg-prompt-page" aria-label="AI prompt builder">
-        <div class="sg-subhead"><button class="sg-back" id="sg-prompt-back" type="button">← <span>All tools</span></button><div class="sg-subhead-copy"><span class="sg-kicker">STEP 02 / PROMPT BUILDER</span><h1 id="sg-prompt-title">Create your AI prompt</h1><p id="sg-prompt-description">Tell your AI assistant what you want to create.</p></div><span class="sg-step-pill">PROMPT <b>02</b> / 03</span></div>
-        <div class="sg-prompt-layout"><aside class="sg-prompt-aside"><div class="sg-picked-tool"><span id="sg-picked-icon">✦</span><div><small>SELECTED WORKSPACE</small><b id="sg-picked-name">AI Story Animation</b></div></div><div class="sg-aside-tip"><span>✦</span><b>How this works</b><p>StickGen prepares a detailed instruction for your chosen tool. Copy it into Gemini, ChatGPT or another AI assistant. Bring the generated scenes or code back here to edit.</p></div><ol class="sg-step-list"><li class="done"><b>01</b> Choose a tool</li><li class="current"><b>02</b> Generate a prompt</li><li><b>03</b> Edit your video</li></ol></aside>
-          <div class="sg-prompt-main"><div class="sg-ai-row"><label for="sg-ai-provider">AI assistant</label><select id="sg-ai-provider"><option>Google Gemini</option><option>ChatGPT</option><option>Claude</option><option>Other AI assistant</option></select></div><div class="sg-motion-controls" id="sg-motion-controls">
-  <div><label for="sg-physics-level">Physics control</label><select id="sg-physics-level"><option value="grounded">Grounded / believable</option><option value="cinematic">Cinematic but believable</option><option value="stylized">Stylized cartoon physics</option></select></div>
-  <div><label for="sg-motion-level">Movement detail</label><select id="sg-motion-level"><option value="detailed">Detailed natural movement</option><option value="subtle">Subtle movement</option><option value="energetic">Energetic movement</option></select></div>
-  <label class="sg-motion-check"><input type="checkbox" id="sg-continuity" checked> Keep characters, objects and locations consistent between scenes</label>
-</div><div id="sg-create-slot"></div><div class="sg-prompt-footer"><p>Good prompts give your AI clear instructions, a format and a result to return.</p><button class="sg-primary" id="sg-open-workshop" disabled>Continue to workshop <span>→</span></button></div></div>
+        <div class="sg-subhead">
+          <button class="sg-back" id="sg-prompt-back" type="button">All studios</button>
+          <div class="sg-subhead-copy">
+            <h1 id="sg-prompt-title">Build your prompt</h1>
+            <p id="sg-prompt-description">Describe the story and let StickGen structure a clean scene prompt.</p>
+          </div>
+          <span class="sg-step-label">Step 2 of 3</span>
+        </div>
+        <div class="sg-prompt-layout">
+          <aside class="sg-prompt-aside">
+            <div class="sg-picked-tool">
+              <span class="sg-picked-icon" id="sg-picked-icon"></span>
+              <div><small>Selected studio</small><b id="sg-picked-name">Story Animation</b></div>
+            </div>
+            <p class="sg-aside-copy">Copy the generated prompt into Gemini, ChatGPT, or Claude. Bring the returned scene code back to the workshop to animate and export.</p>
+            <ol class="sg-step-list">
+              <li class="done"><b>01</b> Choose a studio</li>
+              <li class="current"><b>02</b> Generate prompt</li>
+              <li><b>03</b> Edit and export</li>
+            </ol>
+          </aside>
+          <div class="sg-prompt-main">
+            <div class="sg-ai-row">
+              <label for="sg-ai-provider">AI assistant</label>
+              <select id="sg-ai-provider"><option>Google Gemini</option><option>ChatGPT</option><option>Claude</option><option>Other AI assistant</option></select>
+            </div>
+            <div class="sg-motion-controls" id="sg-motion-controls">
+              <div><label for="sg-physics-level">Physics control</label><select id="sg-physics-level"><option value="grounded">Grounded and believable</option><option value="cinematic">Cinematic exaggeration</option><option value="stylized">Stylized cartoon physics</option></select></div>
+              <div><label for="sg-motion-level">Movement detail</label><select id="sg-motion-level"><option value="detailed">Detailed natural movement</option><option value="subtle">Subtle movement</option><option value="energetic">Energetic movement</option></select></div>
+              <label class="sg-motion-check"><input type="checkbox" id="sg-continuity" checked> Keep characters, objects, and locations consistent across scenes</label>
+            </div>
+            <div id="sg-create-slot"></div>
+            <div class="sg-prompt-footer">
+              <p>You can skip straight into the workshop with the built-in demo scenes at any time.</p>
+              <div class="sg-prompt-footer-btns">
+                <button class="sg-quiet" id="sg-skip-workshop" type="button">Skip to workshop</button>
+                <button class="sg-primary" id="sg-open-workshop" type="button" disabled>Continue to workshop</button>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
+
       <section class="sg-page" id="sg-workshop" aria-label="Video editing workshop">
-        <div class="sg-workshop-head"><button class="sg-back" id="sg-workshop-back" type="button">← <span>Prompt</span></button><div><span class="sg-kicker">STEP 03 / EDITING WORKSHOP</span><h1 id="sg-workshop-title">Video workshop</h1></div><div class="sg-workshop-actions"><span class="sg-save-state"><i></i> Local project</span><button class="sg-icon-btn" id="sg-workshop-home" type="button" aria-label="Back to tools">⌂</button></div></div>
-        <div class="sg-editor-sticky"><div class="sg-preview-dock" id="sg-preview-dock"><div class="sg-preview-heading"><span><i></i> LIVE PREVIEW</span><span id="sg-preview-format">16:9 · LANDSCAPE</span></div>
-          <div class="sg-preview-frame" id="sg-preview-frame"><div class="sg-empty-preview" id="sg-empty-preview"><span>▶</span><b>Your video preview</b><small>Load your AI scenes to see your animation here.</small></div></div>
-          <div class="sg-transport"><div class="sg-transport-left" id="sg-transport-left"></div><div class="sg-transport-right" id="sg-transport-right"><button id="sg-skip-back" type="button" aria-label="Back five seconds">−5s</button><button id="sg-skip-forward" type="button" aria-label="Forward five seconds">+5s</button><button id="sg-fullscreen" type="button" aria-label="Full screen preview">⛶</button><button id="sg-orientation" type="button" aria-label="Toggle video orientation">▯</button></div></div>
-          <div class="sg-preview-progress" id="sg-progress-slot"></div></div>
+        <div class="sg-workshop-head">
+          <button class="sg-back" id="sg-workshop-back" type="button">Prompt</button>
+          <h1 id="sg-workshop-title">Story Animation Workshop</h1>
+          <div class="sg-workshop-actions" id="sg-header-actions">
+            <button class="sg-quiet sg-compact" id="sg-workshop-home" type="button">Home</button>
+          </div>
+        </div>
+
+        <div class="sg-editor-sticky">
+          <div class="sg-preview-dock" id="sg-preview-dock">
+            <div class="sg-preview-heading">
+              <span>Preview canvas</span>
+              <span id="sg-preview-format">16:9 · Landscape</span>
+            </div>
+            <div class="sg-preview-frame" id="sg-preview-frame">
+              <div class="sg-empty-preview" id="sg-empty-preview">
+                <b>No scenes loaded yet</b>
+                <small>Load the demo scenes or paste AI scene code below to start animating.</small>
+                <button class="sg-primary sg-empty-demo" id="sg-empty-demo-btn" type="button">Load demo scenes</button>
+              </div>
+            </div>
+            <div class="sg-transport">
+              <div class="sg-transport-left" id="sg-transport-left"></div>
+              <div class="sg-transport-right" id="sg-transport-right">
+                <button id="sg-skip-back" type="button" aria-label="Back five seconds">-5s</button>
+                <button id="sg-skip-forward" type="button" aria-label="Forward five seconds">+5s</button>
+                <button id="sg-fullscreen" type="button" aria-label="Full screen preview">Full</button>
+                <button id="sg-orientation" type="button" aria-label="Toggle video orientation">Ratio</button>
+              </div>
+            </div>
+            <div class="sg-preview-progress" id="sg-progress-slot"></div>
+          </div>
+
           <div class="sg-workspace-tabs" id="sg-workspace-tabs" role="tablist" aria-label="Video editing panels">
-            <button class="active" data-panel="scenes" role="tab" aria-selected="true"><span>▤</span>Scenes</button><button data-panel="audio" role="tab" aria-selected="false"><span>♫</span>Audio</button><button data-panel="script" role="tab" aria-selected="false"><span>✎</span>Script</button><button data-panel="characters" role="tab" aria-selected="false"><span>◉</span>Cast</button><button data-panel="text" role="tab" aria-selected="false"><span>T</span>Text</button><button data-panel="code" role="tab" aria-selected="false"><span>⌘</span>Code</button><button data-panel="effects" role="tab" aria-selected="false"><span>✧</span>Effects</button><button data-panel="settings" role="tab" aria-selected="false"><span>⚙</span>Settings</button><button data-panel="objects" role="tab" aria-selected="false"><span>◈</span>Objects</button>
-          </div></div>
-        <div class="sg-workspace-body"><div class="sg-panel-caption"><div><span class="sg-kicker" id="sg-panel-kicker">BUILD YOUR STORY</span><h2 id="sg-panel-title">Scenes</h2></div><span id="sg-panel-hint">Paste your AI-generated scenes below.</span></div>
-          <div class="sg-tab-panel active" id="sg-panel-scenes"></div><div class="sg-tab-panel" id="sg-panel-audio"></div><div class="sg-tab-panel" id="sg-panel-script"></div><div class="sg-tab-panel" id="sg-panel-characters"></div><div class="sg-tab-panel" id="sg-panel-text"></div><div class="sg-tab-panel" id="sg-panel-code"></div><div class="sg-tab-panel" id="sg-panel-effects"></div><div class="sg-tab-panel" id="sg-panel-settings"></div><div class="sg-tab-panel" id="sg-panel-objects"></div>
+            <button class="active" data-panel="scenes" role="tab" aria-selected="true">Scenes</button>
+            <button data-panel="audio" role="tab" aria-selected="false">Audio</button>
+            <button data-panel="script" role="tab" aria-selected="false">Script</button>
+            <button data-panel="characters" role="tab" aria-selected="false">Cast</button>
+            <button data-panel="text" role="tab" aria-selected="false">Text</button>
+            <button data-panel="code" role="tab" aria-selected="false">Code</button>
+            <button data-panel="effects" role="tab" aria-selected="false">Effects</button>
+            <button data-panel="settings" role="tab" aria-selected="false">Settings</button>
+            <button data-panel="objects" role="tab" aria-selected="false">Objects</button>
+          </div>
+        </div>
+
+        <div class="sg-workspace-body">
+          <div class="sg-panel-caption">
+            <h2 id="sg-panel-title">Scenes</h2>
+            <span id="sg-panel-hint">Paste scene code or load the built-in demo to preview.</span>
+          </div>
+          <div class="sg-tab-panel active" id="sg-panel-scenes"></div>
+          <div class="sg-tab-panel" id="sg-panel-audio"></div>
+          <div class="sg-tab-panel" id="sg-panel-script"></div>
+          <div class="sg-tab-panel" id="sg-panel-characters"></div>
+          <div class="sg-tab-panel" id="sg-panel-text"></div>
+          <div class="sg-tab-panel" id="sg-panel-code"></div>
+          <div class="sg-tab-panel" id="sg-panel-effects"></div>
+          <div class="sg-tab-panel" id="sg-panel-settings"></div>
+          <div class="sg-tab-panel" id="sg-panel-objects"></div>
         </div>
       </section>
     `);
 
     document.body.insertBefore(shell, main);
+
     const featureGrid = $('sg-feature-grid');
     toolList.forEach((tool, index) => {
-      const card = node('article', { class:'sg-feature-card' + (index === 0 ? ' sg-feature-featured' : '') });
-      card.innerHTML = '<div class="sg-feature-icon">' + tool.icon + '</div><span class="sg-feature-number">' + String(index + 1).padStart(2,'0') + '</span><h3>' + tool.title + '</h3><p>' + tool.desc + '</p><button class="sg-feature-cta" type="button" data-tool="' + tool.id + '">Try this <span>↗</span></button>';
+      const card = node('article', { class:'sg-feature-card', role:'button', tabindex:'0', 'data-tool': tool.id });
+      card.innerHTML =
+        '<div class="sg-feature-top">' +
+          '<span class="sg-feature-icon">' + (iconSvg[tool.id] || '') + '</span>' +
+          '<span class="sg-feature-number">' + String(index + 1).padStart(2, '0') + '</span>' +
+        '</div>' +
+        '<h3>' + tool.title + '</h3>' +
+        '<p>' + tool.desc + '</p>' +
+        '<button class="sg-feature-cta" type="button" data-tool="' + tool.id + '">Open studio</button>';
       featureGrid.appendChild(card);
     });
 
@@ -109,8 +308,10 @@
     move('heart', headerActions); move('more', headerActions); move('menu', headerActions);
     move('create', $('sg-create-slot'));
     move('play', $('sg-panel-scenes'));
-    const linesImporter = node('div', {class:'sg-lines-import'}, '<div><b>AI text result</b><p>For Text-to-Video and quote tools, paste the lines returned by your AI assistant here.</p></div><label for="sg-lines-reply">Paste text, one screen per line<textarea id="sg-lines-reply" rows="5" placeholder="Your first line appears here.&#10;Your next line appears here."></textarea></label><button class="sg-primary" id="sg-lines-convert" type="button">Turn lines into scenes <span>→</span></button><p class="sg-inline-status" id="sg-lines-status" role="status">Each line becomes one editable scene.</p>');
+
+    const linesImporter = node('div', {class:'sg-lines-import'}, '<div><b>Import text lines</b><p>Paste lines returned by your AI assistant, one screen per line.</p></div><label for="sg-lines-reply">Lines<textarea id="sg-lines-reply" rows="5" placeholder="First screen line&#10;Second screen line"></textarea></label><button class="sg-primary" id="sg-lines-convert" type="button">Convert to scenes</button><p class="sg-inline-status" id="sg-lines-status" role="status">Each line becomes one editable scene.</p>');
     $('sg-panel-scenes').prepend(linesImporter);
+
     move('cast', $('sg-panel-characters'));
     move('kinetic', $('sg-panel-text'));
     move('text', $('sg-panel-text'));
@@ -126,12 +327,12 @@
     if (voiceLabel) $('sg-panel-audio').appendChild(voiceLabel);
     const soundToggle = $('snd') ? $('snd').closest('label') : null;
     if (soundToggle) $('sg-panel-audio').appendChild(soundToggle);
-    $('sg-panel-audio').appendChild(node('div', {class:'sg-audio-note'}, '<b>Audio for your video</b><p>Upload a voiceover or music track. The Player uses it during preview and video recording.</p><p class="sg-inline-status" id="sg-audio-status">No audio track selected.</p>'));
+    $('sg-panel-audio').appendChild(node('div', {class:'sg-audio-note'}, '<b>Voiceover and audio</b><p>Upload an MP3 or WAV track to sync scene timings automatically during preview and export.</p><p class="sg-inline-status" id="sg-audio-status">No audio track selected.</p>'));
 
-    $('sg-panel-script').innerHTML = '<div class="sg-script-builder"><div class="sg-panel-intro"><span>✎</span><div><b>Write a line-by-line script</b><p>One line becomes one scene caption. You can edit each scene after loading it.</p></div></div><label for="sg-script-text">Your script<textarea id="sg-script-text" rows="7" placeholder="A curious character enters the room.&#10;Something strange catches their eye.&#10;The story takes an unexpected turn."></textarea></label><div class="sg-script-controls"><label for="sg-script-duration">Seconds per scene<input id="sg-script-duration" type="number" min="1" max="30" value="4"></label><label for="sg-script-mood">Scene mood<select id="sg-script-mood"><option value="happy">Happy</option><option value="neutral">Neutral</option><option value="surprised">Surprised</option><option value="thinking">Thinking</option></select></label></div><button class="sg-primary" id="sg-script-load" type="button">Create scenes from script <span>→</span></button><p class="sg-inline-status" id="sg-script-status" role="status">Your script stays in this browser.</p></div>';
+    $('sg-panel-script').innerHTML = '<div class="sg-script-builder"><div class="sg-panel-intro"><b>Write a line-by-line script</b><p>Each line becomes one editable scene caption with a matching character pose.</p></div><label for="sg-script-text">Script lines<textarea id="sg-script-text" rows="7" placeholder="A curious character enters the room.&#10;Something unexpected catches their eye.&#10;They celebrate a big discovery."></textarea></label><div class="sg-script-controls"><label for="sg-script-duration">Seconds per scene<input id="sg-script-duration" type="number" min="1" max="30" value="4"></label><label for="sg-script-mood">Expression<select id="sg-script-mood"><option value="happy">Happy</option><option value="neutral">Neutral</option><option value="surprised">Surprised</option><option value="thinking">Thinking</option></select></label></div><button class="sg-primary" id="sg-script-load" type="button">Create scenes from script</button><p class="sg-inline-status" id="sg-script-status" role="status">Your script stays saved in this browser.</p></div>';
 
     const settingsPanel = $('sg-panel-settings');
-    settingsPanel.appendChild(node('div', {class:'sg-settings-intro'}, '<b>Project settings</b><p>Adjust the video format, rendering mode and scene defaults.</p>'));
+    settingsPanel.appendChild(node('div', {class:'sg-settings-intro'}, '<b>Project settings</b><p>Adjust video aspect ratio, 3D rendering mode, and global overrides.</p>'));
     const realismDetails = $('split') && $('split').closest('details');
     if (realismDetails) settingsPanel.appendChild(realismDetails);
     ['shape','three','tryprop','tryact','place'].forEach(id => {
@@ -148,8 +349,8 @@
     });
     if ($('rec')) $('rec').classList.add('sg-record-button');
 
-    // The original root remains hidden; the initialized feature nodes now live in the new shell.
-    main.classList.add('sg-legacy-source'); main.setAttribute('aria-hidden','true');
+    main.classList.add('sg-legacy-source');
+    main.setAttribute('aria-hidden','true');
     document.querySelectorAll('#play .row').forEach(row => { if (!row.querySelector('button,input,select,textarea')) row.remove(); });
 
     bindShell();
@@ -162,29 +363,81 @@
       previewObserver.observe(sceneList, {childList:true});
       $('sg-empty-preview').hidden = sceneList.children.length > 0;
     }
+
     renderSelectedTool(selectedTool);
     selectPanel('scenes');
     if (window.StickGenObjectEngine) window.StickGenObjectEngine.mount($('sg-panel-objects'));
     showPage('landing');
 
+    // Keep splash permanently dismissed for instant load
     const splash = $('splash');
-    if (splash) { splash.classList.remove('gone'); window.setTimeout(() => splash.classList.add('gone'), 1050); }
+    if (splash) splash.classList.add('gone');
+
+    startHeroShowcase();
   }
 
   function bindShell() {
     $('sg-brand').addEventListener('click', () => showPage('landing'));
+    $('sg-top-start').addEventListener('click', () => openWorkshop());
     $('sg-start').addEventListener('click', () => openPrompt(toolList[0]));
-    $('sg-bottom-start').addEventListener('click', () => openPrompt(toolList[0]));
-    $('sg-explore').addEventListener('click', () => $('sg-tools').scrollIntoView({behavior:'smooth',block:'start'}));
+    $('sg-bottom-start').addEventListener('click', () => {
+      if ($('demo')) $('demo').click();
+      openWorkshop();
+    });
+    $('sg-demo-jump').addEventListener('click', () => {
+      if ($('demo')) $('demo').click();
+      openWorkshop();
+    });
+    $('sg-empty-demo-btn').addEventListener('click', () => {
+      if ($('demo')) $('demo').click();
+    });
+
+    // Topbar navigation links
+    document.querySelectorAll('.sg-topnav [data-nav]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.nav;
+        if (target === 'tools') { showPage('landing'); window.setTimeout(() => $('sg-tools')?.scrollIntoView({behavior:'smooth'}), 30); }
+        else if (target === 'prompt') openPrompt(selectedTool);
+        else if (target === 'workshop') openWorkshop();
+        else if (target === 'cast') { openWorkshop(); selectPanel('characters'); }
+        else if (target === 'text') { openWorkshop(); selectPanel('text'); }
+      });
+    });
+
+    // Hero live stage action switches
+    document.querySelectorAll('[data-hero-action]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-hero-action]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        heroAction = btn.dataset.heroAction;
+        heroChar = btn.dataset.heroChar || 'stickman';
+        heroBg = btn.dataset.heroBg || 'home';
+      });
+    });
+
     $('sg-prompt-back').addEventListener('click', () => showPage('landing'));
     $('sg-workshop-back').addEventListener('click', () => showPage('prompt'));
     $('sg-workshop-home').addEventListener('click', () => showPage('landing'));
+    $('sg-skip-workshop').addEventListener('click', () => openWorkshop());
+
     $('sg-feature-grid').addEventListener('click', event => {
-      const button = event.target.closest('[data-tool]');
-      if (!button) return;
-      const tool = toolList.find(item => item.id === button.dataset.tool);
-      if (tool) openPrompt(tool);
+      const target = event.target.closest('[data-tool]');
+      if (!target) return;
+      const tool = toolList.find(item => item.id === target.dataset.tool);
+      if (!tool) return;
+      if (tool.id === 'cast') { selectedTool = tool; renderSelectedTool(tool); openWorkshop(); selectPanel('characters'); return; }
+      if (tool.id === 'effects') { selectedTool = tool; renderSelectedTool(tool); openWorkshop(); selectPanel('effects'); return; }
+      if (tool.id === 'textvideo') { selectedTool = tool; renderSelectedTool(tool); openWorkshop(); selectPanel('text'); return; }
+      if (tool.id === 'code') { selectedTool = tool; renderSelectedTool(tool); openWorkshop(); selectPanel('code'); return; }
+      openPrompt(tool);
     });
+
+    $('sg-feature-grid').addEventListener('keydown', event => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      const card = event.target.closest('[data-tool]');
+      if (card) { event.preventDefault(); card.click(); }
+    });
+
     $('sg-workspace-tabs').addEventListener('click', event => {
       const tab = event.target.closest('[data-panel]');
       if (tab) selectPanel(tab.dataset.panel);
@@ -227,6 +480,9 @@
   function showPage(page) {
     document.querySelectorAll('.sg-page').forEach(el => el.classList.toggle('sg-page-active', el.id === (page === 'prompt' ? 'sg-prompt-page' : page === 'workshop' ? 'sg-workshop' : 'sg-landing')));
     document.body.dataset.sgPage = page;
+    document.querySelectorAll('.sg-topnav [data-nav]').forEach(btn => {
+      btn.classList.toggle('active', (page === 'landing' && btn.dataset.nav === 'tools') || btn.dataset.nav === page);
+    });
     window.scrollTo({top:0,behavior:'smooth'});
   }
 
@@ -240,7 +496,7 @@
     $('three').checked = tool.id === '3d';
     if (tool.id === '3d') { $('char').value = 'stickman'; $('style').value = 'Slow and Calm'; }
     else if (tool.id === 'cast') { $('char').value = 'human_man'; $('mood').value = 'Serious'; }
-    else if (tool.id === 'textvideo' || tool.id === 'quick') { $('format').value = '9:16'; $('dur').value = '30'; }
+    else if (tool.id === 'textvideo') { $('format').value = '9:16'; $('dur').value = '30'; }
     else if (tool.id === '2d') { $('char').value = 'stickman'; $('style').value = 'Fast-paced'; }
     $('shape').value = $('format').value;
     if (window.StickGenSetOrientation) window.StickGenSetOrientation($('format').value === '9:16');
@@ -248,9 +504,9 @@
   }
 
   function renderSelectedTool(tool) {
-    $('sg-prompt-title').textContent = 'Build a prompt for ' + tool.title;
+    $('sg-prompt-title').textContent = 'Prompt for ' + tool.title;
     $('sg-prompt-description').textContent = tool.desc;
-    $('sg-picked-icon').textContent = tool.icon;
+    $('sg-picked-icon').innerHTML = iconSvg[tool.id] || '';
     $('sg-picked-name').textContent = tool.title;
     $('sg-workshop-title').textContent = tool.title + ' Workshop';
     $('sg-panel-title').textContent = 'Scenes';
@@ -269,44 +525,20 @@
     const physics = $('sg-physics-level')?.value || 'grounded';
     const movement = $('sg-motion-level')?.value || 'detailed';
     const continuity = $('sg-continuity')?.checked !== false;
-    const ideaContext = idea.toLowerCase();
-    const vehicleWords = /\b(car|cars|vehicle|vehicles|bus|buses|danfo|keke|tricycle|motorcycle|bike|bicycle|truck|van|taxi|train|airplane|boat|ship|driving|ride|riding|passenger|driver)\b/;
-    const animalWords = /\b(animal|animals|dog|dogs|puppy|cat|cats|kitten|horse|horses|goat|goats|cow|cows|sheep|lion|lions|elephant|elephants|monkey|monkeys|bird|birds|chicken|chickens|duck|rabbit|rabbits|snake|fish|pet|pets|wildlife)\b/;
-    const hasVehicles = vehicleWords.test(ideaContext);
-    const hasAnimals = animalWords.test(ideaContext);
-    const common = 'Keep the result original and easy to edit. Avoid copyrighted characters, logos, lyrics or copied scripts. Never invent unsupported action, character, background, prop or camera values.';
-
-    const motionRules = 'PHYSICS AND MOTION DIRECTION: Physics profile = ' + physics + '. Movement detail = ' + movement + '. ' +
-      (physics === 'grounded'
-        ? 'Use believable gravity, weight, inertia, momentum, friction, balance, contact and collision responses. Objects must not float, pass through surfaces, teleport or change size. Characters must have stable footing and believable centre of mass. A push must cause a proportionate reaction; a landing must absorb impact; moving objects must accelerate and decelerate rather than instantly changing speed.'
-        : physics === 'cinematic'
-          ? 'Use cinematic anticipation, follow-through and controlled exaggeration, but preserve believable gravity, weight, momentum, balance, collisions and contact with the environment. No floating, clipping, teleporting or weightless motion.'
-          : 'Use expressive cartoon squash-and-stretch and readable reactions, while keeping clear cause and effect, consistent gravity, grounded feet and coherent object collisions.') +
-      ' MOVEMENT: Plan each action as a readable sequence with preparation, main action and settle/follow-through. Walking and running need alternating steps, planted feet and matching arm swings; turns need body and head rotation; sitting must place the character on a seat; standing must show a stable final pose. Match movement speed to the time available. Do not repeat the same generic walking pose in every scene. Use only supported actions: idle, talking, walking, pointing, thinking, surprised, happy, sad, angry, waving, sitting, running, fall.\\n';
-    const continuityRules = continuity
-      ? 'CONTINUITY: Keep each character identity, proportions, clothing, colours, props, vehicle design, screen direction, environment and time of day consistent across connected scenes. Track where every character and object is. Do not make objects appear or disappear without an action. Maintain left/right screen position and camera geography between consecutive shots.\\n'
-      : 'Continuity may change only when the story clearly moves to a new location or time.\\n';
-    const vehicleRules = hasVehicles
-      ? 'VEHICLE SCENES (REQUIRED because the idea mentions transport): Show the actual named vehicle as a visible, recognisable prop in every scene where it is present. Use supported prop values such as car, bus, danfo_bus, keke, okada, bicycle, truck, airplane, boat or train. If a character is travelling inside a vehicle, set prop to the matching vehicle and action to sitting; stage the character visibly inside the cabin or passenger area, not standing beside it or floating above it. Show wheels, road contact and direction of travel for road vehicles. Keep the same vehicle present and visually consistent across consecutive travel scenes. A driver must be seated at the controls; passengers must be seated. Do not depict a car journey with no car visible.\\n'
-      : 'If the story introduces a vehicle, show the correct vehicle as a visible prop in that scene and keep it consistent while it remains present.\\n';
-    const animalRules = hasAnimals
-      ? 'ANIMAL CHARACTER RULES (REQUIRED): Every animal named in the story must look like that actual species redesigned as a stick-figure animal. In the scene data set character to stickman and animalType to the exact species name (dog, cat, horse, cow, sheep, goat, lion, elephant, monkey, bird, duck, rabbit, snake or fish). Never put a species name into character. Do NOT turn animals into humans, human stickmen wearing animal ears, mascots, emoji or ordinary people. Preserve species anatomy and silhouette: correct head and muzzle/beak, ears/horns, tail, body posture and animal-specific legs/feet (four-legged animals must be quadrupeds, birds must have wings and beaks, snakes must have long flexible bodies). Keep proportions recognisable and consistent in every shot. Animals move with species-appropriate gait and weight shifts; dogs trot/run on four legs, horses gallop with a coordinated four-beat gait, birds flap and land with wings, etc. If the current StickGen character renderer cannot represent a requested species, do not silently substitute a human; keep the species explicit in the scene description and flag that a species-specific animal rig is needed.\\n'
-      : 'If an animal appears, preserve its real species anatomy in a stick-figure design; never humanise it.\\n';
+    const common = 'Keep the result original and easy to edit. Avoid copyrighted characters, logos, lyrics or copied scripts.';
 
     let prompt;
     if (selectedTool.kind === 'scenes') {
-      prompt = 'You are a professional animation director and storyboard artist creating a precise, editable scene plan for StickGen Studio.\\nAI assistant: ' + provider + '.\\nTool: ' + selectedTool.title + '.\\nIdea: ' + idea + '.\\nTitle: ' + title + '. Audience: ' + audience + '.\\nMood: ' + mood + '. Animation style: ' + style + '. Main character: ' + character + '.\\nFormat: ' + format + '. Target duration: ' + duration + ' seconds.\\n\\n' + motionRules + continuityRules + vehicleRules + animalRules + 'STAGING: Every scene must describe a clear action, location, prop and camera choice. Make props match what the character touches or uses. A character cannot hold, sit in, drive or walk through an object that is not present. Use camera changes only when they help the story.\\n\\nReturn ONLY JavaScript code in this exact format:\\nconst scenes = [\\n  { "duration": 4, "caption": "A short caption", "character": "' + character + '", "action": "talking", "expression": "neutral", "background": "street", "prop": "car", "animalType": "none", "camera": "static" }\\n];\\n\\nCreate 4 to 12 scenes whose durations add up to exactly ' + duration + ' seconds. Captions must be 12 words or fewer. Allowed characters: stickman, human_man, human_woman, boy, robot, goat. Allowed actions: idle, talking, walking, pointing, thinking, surprised, happy, sad, angry, waving, sitting, running, fall. Allowed expressions: neutral, happy, sad, angry, surprised, thinking. Allowed animalType values: none, dog, cat, horse, cow, sheep, goat, lion, elephant, monkey, bird, duck, rabbit, snake, fish. Use none for non-animal scenes. Allowed camera values: static, zoom_in, zoom_out, shake. Allowed props include car, bus, danfo_bus, keke, okada, bicycle, truck, airplane, boat and train, plus ordinary story props. Do not use unsupported values. ' + common + '\\nIf you cannot attach a .js file, show the complete code as text.';
+      prompt = 'You are a professional animation director creating a scene plan for StickGen Studio.\\nAI assistant: ' + provider + '.\\nTool: ' + selectedTool.title + '.\\nIdea: ' + idea + '.\\nTitle: ' + title + '. Audience: ' + audience + '.\\nMood: ' + mood + '. Style: ' + style + '. Main character: ' + character + '.\\nFormat: ' + format + '. Duration: ' + duration + 's. Physics: ' + physics + '. Movement: ' + movement + '. Continuity: ' + (continuity ? 'strict' : 'flexible') + '.\\n\\nReturn ONLY JavaScript code in this exact format:\\nconst scenes = [\\n  { "duration": 4, "caption": "Short caption", "character": "' + character + '", "action": "talking", "expression": "neutral", "background": "street", "prop": "none", "animalType": "none", "camera": "static", "traffic": "light" }\\n];\\n\\nCreate 4 to 12 scenes totalling ' + duration + ' seconds. Captions 12 words max. Characters: stickman, human_man, human_woman, boy, robot, goat. Actions: idle, talking, walking, pointing, thinking, surprised, happy, sad, angry, waving, sitting, running, fall. Expressions: neutral, happy, sad, angry, surprised, thinking. Camera: static, zoom_in, zoom_out, shake. Traffic (for street scenes): none, light, heavy. ' + common;
     } else if (selectedTool.kind === 'lines') {
-      prompt = 'You are a short-form video script writer for StickGen Studio.\\nTool: ' + selectedTool.title + '. Idea: ' + idea + '.\\nMood: ' + mood + '. Audience: ' + audience + '. Format: ' + format + '.\\nWrite 6 to 10 short screens, 4 to 10 words per screen. The first line must hook the viewer; the final line must leave a memorable thought or call to action.\\nReturn ONLY the lines, one screen per line. Do not number them, add markdown or include an explanation. ' + common;
-    } else if (selectedTool.kind === 'postcast') {
-      prompt = 'You are a professional video post-production editor. Prepare a practical finishing plan for an existing podcast or cast video.\\nProject: ' + idea + '. Audience: ' + audience + '. Mood: ' + mood + '. Target length: ' + duration + ' seconds.\\nReturn an editable post-production checklist with: clip structure, cut and pacing notes, speaker-aware captions, audio cleanup and loudness guidance, intro/outro treatment, lower thirds, safe margins, colour consistency, export format and quality checks. Do not invent footage or claim to edit files. Keep all recommendations actionable for a mobile-friendly editor. Return the plan as clear structured text.';
+      prompt = 'Write 6 to 10 short video script lines for StickGen Studio.\\nIdea: ' + idea + '. Mood: ' + mood + '. Audience: ' + audience + '. Format: ' + format + '.\\n4 to 10 words per line. Return ONLY the lines, one per line. ' + common;
     } else if (selectedTool.kind === 'html') {
-      prompt = 'You are a creative front-end motion designer. Build an original animation for StickGen Studio.\\nIdea: ' + idea + '. Mood: ' + mood + '. Target length: ' + duration + ' seconds. Format: ' + format + '.\\nReturn one complete, self-contained HTML document with CSS and JavaScript embedded. Use Canvas or CSS animation; no build tools, external dependencies, network requests or remote assets. Include play, pause and restart controls. Make it responsive and safe to run inside a sandboxed iframe.\\nReturn ONLY the HTML document, no markdown fences or explanation. ' + common;
+      prompt = 'Build one complete, self-contained HTML animation document with embedded CSS and JS for StickGen Studio.\\nIdea: ' + idea + '. Mood: ' + mood + '. Target length: ' + duration + ' seconds. Format: ' + format + '.\\nNo build tools or remote assets. Include play, pause, and restart controls. ' + common;
     } else {
-      prompt = 'You are an interaction designer and front-end engineer. Design an original, polished micro-interaction for StickGen Studio.\\nIdea: ' + idea + '. Mood: ' + mood + '. Target experience: mobile-first, touch-friendly and keyboard accessible.\\nDescribe the interaction states, timing, easing, accessibility behaviour and responsive rules. Then provide self-contained HTML, CSS and vanilla JavaScript. Do not require a framework, external API or network assets. ' + common;
+      prompt = 'Design an original mobile-first HTML/CSS/vanilla JS micro-interaction for StickGen Studio.\\nIdea: ' + idea + '. Mood: ' + mood + '. ' + common;
     }
     $('out').value = prompt;
-    $('prompt-status').textContent = 'Prompt generated for ' + provider + '. Copy it into ' + provider + ', then bring the result back here.';
+    $('prompt-status').textContent = 'Prompt ready for ' + provider + '. Copy it, run it, then return with your scenes.';
     $('sg-open-workshop').disabled = false;
     $('out').focus();
   }
@@ -324,21 +556,20 @@
       button.setAttribute('aria-selected', String(active));
     });
     const titles = {
-      scenes:['BUILD YOUR STORY','Scenes','Paste the scenes or code returned by your AI assistant.'],
-      audio:['SOUND DESIGN','Audio','Add a voiceover or music track to your video.'],
-      script:['STORY & DIALOGUE','Script','Turn a short script into editable scenes.'],
-      characters:['CHARACTER DIRECTION','Cast','Create and direct the people in your video.'],
-      text:['TEXT & MOTION','Text video','Create animated text or short-form reels.'],
-      code:['CODE WORKSPACE','Code to video','Preview a self-contained HTML animation.'],
-      effects:['MOTION LIBRARY','Effects','Explore the interaction demos.'],
-      settings:['PROJECT CONTROLS','Settings','Choose format and tune the scene renderer.'],
-      objects:['OBJECT WORKSHOP','Objects','Add, edit, position, layer and animate reusable scene objects.'],
-      export:['FINAL OUTPUT','Export','Record and save the output from this studio.']
+      scenes:['Scenes','Paste AI-generated scenes or load the demo to animate.'],
+      audio:['Audio','Upload a voiceover or toggle synthesized sound effects.'],
+      script:['Script','Write a short script and turn every line into an editable scene.'],
+      characters:['Cast Studio','Customize characters, pose joints, and direct a podcast or crowd.'],
+      text:['Text to Video','Create kinetic typography reels with themes and an articulated presenter.'],
+      code:['Code to Video','Write or upload self-contained HTML animation code.'],
+      effects:['Effects Playground','Preview tactile micro-interactions and motion patterns.'],
+      settings:['Settings','Switch aspect ratio, 3D rendering mode, and realism systems.'],
+      objects:['Objects','Add, layer, position, and animate reusable props.'],
+      export:['Export','Record and download video from the active studio.']
     };
     const info = titles[panel] || titles.scenes;
-    $('sg-panel-kicker').textContent = info[0];
-    $('sg-panel-title').textContent = info[1];
-    $('sg-panel-hint').textContent = info[2];
+    $('sg-panel-title').textContent = info[0];
+    $('sg-panel-hint').textContent = info[1];
     const legacy = { scenes:['play'], audio:['play'], script:['play'], characters:['cast'], text:['kinetic','text'], code:['code'], effects:['effects'], settings:['help'], objects:[] };
     ['play','cast','kinetic','text','code','effects','help'].forEach(id => {
       const section = $(id);
@@ -348,7 +579,7 @@
 
   function importPlainTextScenes() {
     const lines = $('sg-lines-reply').value.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
-    if (!lines.length) { $('sg-lines-status').textContent = 'Paste at least one line from your AI assistant.'; $('sg-lines-reply').focus(); return; }
+    if (!lines.length) { $('sg-lines-status').textContent = 'Paste at least one line first.'; $('sg-lines-reply').focus(); return; }
     const rows = lines.map(caption => ({duration:3,caption,character:'stickman',action:'idle',expression:'neutral',background:'black',prop:'none',camera:'static',textOnly:true,style:0}));
     $('paste').value = JSON.stringify(rows, null, 2);
     $('load').click();
@@ -360,11 +591,18 @@
     if (!lines.length) { $('sg-script-status').textContent = 'Write at least one line first.'; $('sg-script-text').focus(); return; }
     const duration = Math.max(1, Math.min(30, Number($('sg-script-duration').value) || 4));
     const mood = $('sg-script-mood').value;
-    const rows = lines.map(caption => ({duration:duration,caption:caption,character:'stickman',action:'talking',expression:mood,background:'white',prop:'none',camera:'static'}));
+    const rows = lines.map((caption, i) => ({
+      duration, caption,
+      character: i % 3 === 1 ? 'human_woman' : 'stickman',
+      action: ['waving','talking','pointing','happy'][i % 4],
+      expression: mood,
+      background: ['home','school','office','street'][i % 4],
+      prop: 'none', camera: 'zoom_in'
+    }));
     $('paste').value = JSON.stringify(rows, null, 2);
     selectPanel('scenes');
     $('load').click();
-    $('msg').textContent = 'Your script is now loaded as editable scenes.';
+    $('msg').textContent = 'Your script is loaded as editable scenes.';
   }
 
   async function toggleFullscreen() {
@@ -380,7 +618,7 @@
     const frame = $('sg-preview-frame');
     const portrait = !frame.classList.contains('portrait');
     frame.classList.toggle('portrait', portrait);
-    $('sg-preview-format').textContent = portrait ? '9:16 · PORTRAIT' : '16:9 · LANDSCAPE';
+    $('sg-preview-format').textContent = portrait ? '9:16 · Portrait' : '16:9 · Landscape';
     $('sg-orientation').classList.toggle('selected', portrait);
     const shape = $('shape');
     if (shape) {
@@ -404,10 +642,10 @@
         const audio = new Audio(url);
         audio.preload = 'metadata';
         audio.addEventListener('loadedmetadata', () => {
-          if ($('info')) $('info').textContent = 'Audio loaded · ' + audio.duration.toFixed(1) + ' seconds.';
+          if ($('info')) $('info').textContent = 'Audio loaded · ' + audio.duration.toFixed(1) + 's';
         }, {once:true});
         audio.addEventListener('error', () => {
-          if ($('info')) $('info').textContent = 'This audio file could not be opened. Try an MP3 or WAV file.';
+          if ($('info')) $('info').textContent = 'Could not open this audio file. Try MP3 or WAV.';
         }, {once:true});
         window.StickGenSetAudio(audio);
       }

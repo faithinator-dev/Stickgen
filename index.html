@@ -8,13 +8,13 @@
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <meta property="og:title" content="StickGen — Creative Animation Studio">
 <meta property="og:description" content="A simple creative workspace for animated stories and videos.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Oswald:wght@700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Oswald:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
 <link rel="stylesheet" href="css/responsive-controls.css"><link rel="stylesheet" href="css/object-engine.css">
 </head>
 <body>
 <div class="over gone" id="board"><div class="lot" id="l2"></div><h2 id="bt"></h2><p id="bp"></p><button id="bn">Next</button></div>
-<div class="over" id="splash"><div class="lot" id="l1"></div><h1>StickGen Studio</h1></div>
+<div class="over gone" id="splash" aria-hidden="true"><div class="lot" id="l1"></div><h1>StickGen</h1></div>
 <main>
 <header><h1><img class="brand-mark" src="assets/stickgen-mark.svg" alt="">StickGen</h1><button id="heart" aria-label="Favourite this idea"><span>♥</span></button><button id="more" aria-label="Menu">⋮</button></header>
 <div id="menu">
@@ -64,5 +64,5 @@
 <section id="help"><ol><li>In Create Prompt, type your idea, then tap Download Prompt TXT.</li><li>Open Google AI Studio, upload the TXT file (or paste the prompt) and run it.</li><li>Download the reply, or copy the code. If you get no file, reply “show text”.</li><li>In Import &amp; Play, import the file or paste the code, then tap Play.</li><li>Add your voiceover if you have one. Scene times will fit the audio.</li><li>Tap Record &amp; Download Video. Keep the screen on and stay on this page until it finishes.</li></ol></section>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
-<script src="js/app.js" defer></script><script src="js/character-catalog.js" defer></script><script src="js/cast.js" defer></script><script src="js/kinetic.js" defer></script><script src="js/effects.js" defer></script><script src="js/prop-catalog.js" defer></script><script src="js/transport-catalog.js" defer></script><script src="js/object-engine.js" defer></script><script src="js/experience.js" defer></script><script src="js/studio-routing.js" defer></script><script src="js/icon-controls.js" defer></script>
+<script src="js/stickman-renderer.js" defer></script><script src="js/app.js" defer></script><script src="js/character-catalog.js" defer></script><script src="js/cast.js" defer></script><script src="js/kinetic.js" defer></script><script src="js/effects.js" defer></script><script src="js/prop-catalog.js" defer></script><script src="js/transport-catalog.js" defer></script><script src="js/object-engine.js" defer></script><script src="js/experience.js" defer></script><script src="js/studio-routing.js" defer></script><script src="js/icon-controls.js" defer></script>
 </body></html>

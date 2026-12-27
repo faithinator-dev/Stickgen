@@ -65,10 +65,18 @@ function draw(t){
     paint(b,t);const zoom=1+Math.min(.06,(t-b.start)*.02);let y=H*(prev?.56:.48),x=W/2-(prev?side*W*.12:0);if(template==='explainer'||template==='minimal')y=H*.45;if(template==='cinematic')y=H*.5;if(template==='promo')y=H*.42;
     g.save();g.translate(x,y);g.scale(zoom,zoom);if(template==='comic')g.rotate(Math.sin(t*3)*.012);if(template==='birthday')g.rotate(Math.sin(t*2)*.008);g.drawImage(b.c,-b.c.width/2,-b.c.height/2);g.restore();
   }
-  if($('kman').checked){ /* stickman presenter */
-    const x=W*.5,y=H-120,s=Math.sin(t*6);g.strokeStyle=ink;g.lineWidth=9;g.lineCap='round';g.beginPath();g.arc(x,y-130,28,0,7);
-    g.moveTo(x,y-102);g.lineTo(x,y-45);g.lineTo(x-28,y);g.moveTo(x,y-45);g.lineTo(x+28,y);
-    g.moveTo(x-45,y-55-Math.max(0,s)*25);g.lineTo(x,y-88);g.lineTo(x+48,y-95+s*20);g.stroke();
+  if($('kman').checked){ /* articulated stickman presenter */
+    if(window.StickGenRenderer){
+      window.StickGenRenderer.drawCharacter(g,{
+        x:W*.5,y:H-98,scale:.92,dir:1,kind:'stickman',action:playing?'talking':'waving',
+        expression:'happy',t,accent:hot,showTie:true,
+        darkMode:['night','fire','lavender'].includes($('kth').value),showShadow:true
+      });
+    }else{
+      const x=W*.5,y=H-120,s=Math.sin(t*6);g.strokeStyle=ink;g.lineWidth=9;g.lineCap='round';g.beginPath();g.arc(x,y-130,28,0,7);
+      g.moveTo(x,y-102);g.lineTo(x,y-45);g.lineTo(x-28,y);g.moveTo(x,y-45);g.lineTo(x+28,y);
+      g.moveTo(x-45,y-55-Math.max(0,s)*25);g.lineTo(x,y-88);g.lineTo(x+48,y-95+s*20);g.stroke();
+    }
   }
   g.fillStyle=ink;g.textAlign='center';g.font=font(34);g.fillText($('khandle').value,W/2,H-60);
 }
@@ -102,7 +110,7 @@ $('krec').onclick=async()=>{
   let audioTrack=null;try{if(audio){if(!node){node=ac.createMediaElementSource(audio);node.connect(ac.destination);node.connect(mix)}audioTrack=mix?.stream?.getAudioTracks?.()[0]||null}}catch(e){$('kmsg').textContent='Recording video without audio: audio output is unavailable.'}if(audioTrack)stream.addTrack(audioTrack);
   const type=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm','video/mp4'].find(m=>MediaRecorder.isTypeSupported(m));if(!type){stop();stream.getTracks().forEach(t=>t.stop());$('kmsg').textContent='Recording is not supported by this browser. Try Chrome or Firefox.';return}
   const chunks=[],r=new MediaRecorder(stream,{mimeType:type,videoBitsPerSecond:5000000});r.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};r.onerror=()=>{$('kmsg').textContent='The browser could not finish recording. Try a shorter clip.'};
-  r.onstop=()=>{rec=null;stream.getTracks().forEach(t=>t.stop());$('krec').textContent='Record video';if(chunks.length)keep(new Blob(chunks,{type}),'stickgen-text.'+(type.includes('mp4')?'mp4':'webm'));else $('kmsg').textContent='No video data was recorded.'};
+  r.onstop=()=>{rec=null;stream.getTracks().forEach(t=>t.stop());$('krec').textContent='Record video';if(chunks.length)save(new Blob(chunks,{type}),'stickgen-text.'+(type.includes('mp4')?'mp4':'webm'));else $('kmsg').textContent='No video data was recorded.'};
   rec=r;r.start(500);$('krec').textContent='Stop and save';
 };
 for(const id of ['ktext','kth','kspd','kman','khandle','ktpl'])$(id).addEventListener('input',()=>{if(!playing&&$('ktext').value.trim()&&build())T=len-.7});
