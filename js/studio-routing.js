@@ -16,7 +16,7 @@
   };
 
   const names = {
-    textvideo: { text: 'Templates & Preview' },
+    textvideo: { text: 'Script & Templates' },
     code: { code: 'Code editor' },
     story: { characters: 'Cast' },
     '2d': { scenes: 'Timeline', characters: 'Cast', settings: 'Canvas' },
